@@ -58,6 +58,18 @@
     },
 
     {
+      "source": "/dissertation",
+      "destination": "https://drive.google.com/file/d/10QrAXM98ngEgV5FmA8XLV4Z09xVTS2pU/view",
+      "permanent": false
+    },
+
+    {
+      "source": "/dissertation-ppt",
+      "destination": "https://drive.google.com/file/d/1BxhI-LOvqeiD_EThWeDYMpt8JKnG9rZw/view",
+      "permanent": false
+    },
+
+    {
       "source": "/app/techpro",
       "destination": "https://technologypro.in",
       "permanent": true

@@ -1,6 +1,6 @@
 +++
 date = '2026-04-17T21:05:00+05:30'
-title = 'Caching: Types, Patterns, and Trade-offs'
+title = 'Memory Caching 101'
 description = 'A practical guide to caching: types, architectures, eviction policies, common pitfalls, and when to use it in real systems.'
 tags = ["systemDesign", "engineering", "performance"]
 +++

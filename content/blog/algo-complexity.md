@@ -1,5 +1,5 @@
 ---
-title: "Brute Force Complexity"
+title: "Big-O Calculations"
 date: 2026-04-15
 featured_image: "images/dsa.png"
 tags: ["DSA", "Engineering"]
@@ -39,14 +39,14 @@ For example, a 4-digit PIN (0-9) has 10 options for 4 decisions, resulting in $1
 
 ### Common Brute Force Patterns
 
-| Problem Type | Brute Force Approach | Complexity |
-| :--- | :--- | :--- |
-| **Searching (Unsorted)** | Check every single element one by one. | $O(n)$ |
-| **Finding Pairs** | For each element, iterate through the rest. | $O(n^2)$ |
-| **2D Matrix Traversal** | Visit every cell in the grid. | $O(R \cdot C)$ |
-| **Tree Traversal** | Visit every node in the tree once. | $O(N)$ |
-| **Subset Sum** | Try every possible combination of items. | $O(2^n)$ |
-| **Traveling Salesman** | Try every possible path between all cities. | $O(n!)$ |
+| Problem Type             | Brute Force Approach                        | Complexity     |
+| :----------------------- | :------------------------------------------ | :------------- |
+| **Searching (Unsorted)** | Check every single element one by one.      | $O(n)$         |
+| **Finding Pairs**        | For each element, iterate through the rest. | $O(n^2)$       |
+| **2D Matrix Traversal**  | Visit every cell in the grid.               | $O(R \cdot C)$ |
+| **Tree Traversal**       | Visit every node in the tree once.          | $O(N)$         |
+| **Subset Sum**           | Try every possible combination of items.    | $O(2^n)$       |
+| **Traveling Salesman**   | Try every possible path between all cities. | $O(n!)$        |
 
 ---
 
@@ -55,13 +55,13 @@ For example, a 4-digit PIN (0-9) has 10 options for 4 decisions, resulting in $1
 ### 1. The "Constraint to Complexity" Mapping
 If you know the maximum value of $n$ from the problem statement, you can "reverse-engineer" the allowed complexity:
 
-| Input Size ($n$) | Likely Brute Force Complexity | Example Scenario |
-| :--- | :--- | :--- |
-| $n \leq 10$ | $O(n!)$ or $O(n^2 \cdot 2^n)$ | Permutations, Traveling Salesman |
-| $n \leq 20$ | $O(2^n)$ | Subset generation (Backtracking) |
-| $n \leq 500$ | $O(n^3)$ | Triple nested loops (Matrix Mult) |
-| $n \leq 5,000$ | $O(n^2)$ | Double nested loops (Bubble Sort) |
-| $n \leq 10^5$ | $O(n \log n)$ or $O(n)$ | Sorting, Heaps, or single loops |
+| Input Size ($n$) | Likely Brute Force Complexity | Example Scenario                  |
+| :--------------- | :---------------------------- | :-------------------------------- |
+| $n \leq 10$      | $O(n!)$ or $O(n^2 \cdot 2^n)$ | Permutations, Traveling Salesman  |
+| $n \leq 20$      | $O(2^n)$                      | Subset generation (Backtracking)  |
+| $n \leq 500$     | $O(n^3)$                      | Triple nested loops (Matrix Mult) |
+| $n \leq 5,000$   | $O(n^2)$                      | Double nested loops (Bubble Sort) |
+| $n \leq 10^5$    | $O(n \log n)$ or $O(n)$       | Sorting, Heaps, or single loops   |
 
 ### 2. State Space Trees (Recursive Brute Force)
 For recursive problems (like Backtracking or Trees), the complexity is:

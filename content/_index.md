@@ -1,26 +1,46 @@
 +++
 title = "Vijay Pagare"
-description = "Senior Software Engineer, M.Tech - BITS Pilani."
+description = "Senior Software Engineer, M.Tech, BITS Pilani."
 featured_image = "images/vijay-pagare-connect.png"
 +++
 
-# I'm Vijay.
+## Hey, I'm Vijay.
 
-A **Senior Software Engineer** with 7 years of experience building web apps & B2B saas. M.Tech in Software Engineering (Fullstack + Applied AI systems) from **BITS Pilani**. 
+> Optimist. Product Engineer. Builder.
 
-> I am an optimist who loves spending time at the intersection of science and beauty. 
+I am a senior software engineer. Building scalable web apps for [the past seven years](https://www.linkedin.com/in/pagarevijayy/). I hold an M.Tech in Software Engineering from BITS Pilani.
+
+I'm interested in the intersection of software engineering, artificial intelligence, and thoughtful product design. I enjoy turning complex ideas into simple, reliable systems. 
+
+These days, I'm exploring AI-native software development.
+ 
+{{< callout emoji="👾" >}} Sip coffee. Build products. One day at a time. {{< /callout >}}  
+
+
+<small>Updated: July 2026</small>
+
+---
+{{< callout emoji="🎸" >}} 
+
+Once a craftsman, now an orchestrator. All thanks to LLMs.
+
+{{< /callout >}} 
+### 🏗️ What I’m Focusing on
+
+* Building AI-native software systems
+* Strengthening engineering fundamentals and problem solving
+
+### 🌳 This Is My Digital Garden
+
+* [AI Content Pipeline](/dissertation) - Local-first multimodal content creation system
+* [Writing](/blog/) -  Long-form articles on engineering, AI, and technology
+* [Journal](/diary) - Short thoughts, learnings, and links worth remembering
 
 ---
 
-### 🏗️ What I’m Focusing on
+Some ideas on this website are polished, while others are still evolving.
 
-* M.Tech Dissertation: Automated social media systems via Computer Vision and NLP.
-* AI Systems: Local LLM orchestration and workflow automation.
-* Performance Engineering: System Design, Data structures & Algo.
-
+---
+<small>I share shorter thoughts on X and professional updates on LinkedIn. Come say hello.</small>
 
 
-### 🌳 This is My Digital Garden
-My space for thinking in public, from raw logs to polished technical essays.
-* **[The Diary](/diary/)**: Raw technical logs and daily learning reflections.
-* **[The Blog](/blog/)**: Long-form essays on engineering.

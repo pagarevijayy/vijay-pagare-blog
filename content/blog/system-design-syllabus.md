@@ -1,6 +1,6 @@
 +++
 date = '2026-04-08T20:32:43+05:30'
-title = 'Overview: System Design'
+title = 'System Design Overview'
 featured_image = "images/ccc-banner.png"
 tags = ["SystemDesign", "Engineering"]
 +++

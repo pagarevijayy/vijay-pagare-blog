@@ -8,9 +8,9 @@ slug = "work"
 
 > For details please check [LinkedIn](https://www.linkedin.com/in/pagarevijayy/).
 
-Senior Software Engineer | Product Engineering, Web Performance & Applied AI 
+Senior Software Engineer | Frontend | Product Engineering, Web Performance 
 
-* Publicis Sapient –  Dec 2023 – Present
+* Publicis Sapient (Medtronic) –  Dec 2023 – Present
 * Propellor.ai – Aug 2021 – Nov 2023
 * Eragap Ventures  –  Sept 2020 – Aug 2021
 * Flexiloans – Jun 2019 – Sept 2020

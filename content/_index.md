@@ -17,24 +17,25 @@ These days, I'm exploring AI-native software development.
 {{< callout emoji="👾" >}} Sip coffee. Build products. One day at a time. {{< /callout >}}  
 
 
-<small>Updated: July 2026</small>
+<small>Updated: Aug 2026</small>
 
 ---
-{{< callout emoji="🎸" >}} 
+<!-- {{< callout emoji="🎸" >}} 
 
 Once a craftsman, now an orchestrator. All thanks to LLMs.
 
-{{< /callout >}} 
+{{< /callout >}}  -->
 ### 🏗️ What I’m Focusing on
 
 * Building AI-native software systems
 * Strengthening engineering fundamentals and problem solving
 
-### 🌳 This Is My Digital Garden
+#### Highlights
 
 * [AI Content Pipeline](/dissertation) - Local-first multimodal content creation system
 * [Writing](/blog/) -  Long-form articles on engineering, AI, and technology
-* [Journal](/diary) - Short thoughts, learnings, and links worth remembering
+* [Critical Rendering Path: Foundations](/blog/critical-rendering-path-foundations) - Browser rendering pipeline deep dive
+  
 
 ---
 

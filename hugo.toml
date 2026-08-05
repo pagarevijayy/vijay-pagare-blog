@@ -101,7 +101,7 @@ ignoreErrors = ["error-disable-taxonomy"]
     url = "/blog/"
     weight = 40
 
-  [[menu.main]]
-    name = "Journal"
-    url = "/diary/"
-    weight = 50
+#  [[menu.main]]
+#    name = "Journal"
+#    url = "/diary/"
+#    weight = 50

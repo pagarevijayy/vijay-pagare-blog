@@ -3,6 +3,7 @@ title = "Critical Rendering Path: The Foundation of Web Performance [Part 1]"
 date = "2026-07-31"
 description = "A practical guide to browser rendering, performance bottlenecks, and production optimisations."
 tags = ["engineering", "performance", "browser"]
+slug = "critical-rendering-path-foundations"
 +++
 
 Most frontend performance problems arise due to lack of understanding of how the browser renders a page. When you deeply understand this process, you stop guessing what’s going wrong? You know why a page is slow, which part of the rendering pipeline is expensive, and which optimisation will actually make a difference.

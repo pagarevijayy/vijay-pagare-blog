@@ -50,25 +50,21 @@
       "destination": "https://pagarevijayy.gumroad.com/coffee",
       "permanent": true
     },
-
     {
       "source": "/resume",
-      "destination": "https://drive.google.com/file/d/1mCtyWzVMidvSFocB9AyUqQJmn1MqpApU/view",
+      "destination": "https://drive.google.com/file/d/1f7GFKI5J12cm7RKz486Wz1NsY2P7m2FF/view",
       "permanent": false
     },
-
     {
       "source": "/dissertation",
       "destination": "https://drive.google.com/file/d/10QrAXM98ngEgV5FmA8XLV4Z09xVTS2pU/view",
       "permanent": false
     },
-
     {
       "source": "/dissertation-ppt",
       "destination": "https://drive.google.com/file/d/1BxhI-LOvqeiD_EThWeDYMpt8JKnG9rZw/view",
       "permanent": false
     },
-
     {
       "source": "/app/techpro",
       "destination": "https://technologypro.in",

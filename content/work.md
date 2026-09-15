@@ -4,11 +4,11 @@ title = 'Vijay Pagare - Work'
 slug = "work"
 +++
 
-### Experience
+### Professional Experience
 
 > For details please check [LinkedIn](https://www.linkedin.com/in/pagarevijayy/).
 
-Senior Software Engineer | Frontend | Product Engineering, Web Performance 
+Senior Frontend Engineer | Product Engineering, Web Performance 
 
 * Publicis Sapient (Medtronic) –  Dec 2023 – Present
 * Propellor.ai – Aug 2021 – Nov 2023

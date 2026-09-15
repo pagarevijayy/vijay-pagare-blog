@@ -6,6 +6,8 @@ tags = ["systemDesign", "engineering", "performance"]
 +++
 ---
 
+> Note: Co-written with AI • Edited by Vijay
+
 ## What is Caching?
 
 Caching is the practice of storing data in temporary storage to enable faster access.

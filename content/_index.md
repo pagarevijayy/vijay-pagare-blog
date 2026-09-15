@@ -8,16 +8,16 @@ featured_image = "images/vijay-pagare-connect.png"
 
 > Optimist. Product Engineer. Builder.
 
-I am a senior software engineer. Building scalable web apps for [the past seven years](https://www.linkedin.com/in/pagarevijayy/). I hold an M.Tech in Software Engineering from BITS Pilani.
+I am a senior software engineer. Building scalable performant web apps for the [past seven years](https://www.linkedin.com/in/pagarevijayy/). I hold an M.Tech in Software Engineering from BITS Pilani.
 
-I'm interested in the intersection of software engineering, artificial intelligence, and thoughtful product design. I enjoy turning complex ideas into simple, reliable systems. 
+I love to work at the intersection of software, artificial intelligence, and thoughtful product engineering. I enjoy turning complex ideas into simple, reliable systems. 
 
 These days, I'm exploring AI-native software development.
  
-{{< callout emoji="👾" >}} Sip coffee. Build products. One day at a time. {{< /callout >}}  
+{{< callout emoji="👾" >}} कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। {{< /callout >}}  
 
 
-<small>Updated: Aug 2026</small>
+<small>Updated: Sep 2026</small>
 
 ---
 <!-- {{< callout emoji="🎸" >}} 
@@ -29,13 +29,13 @@ Once a craftsman, now an orchestrator. All thanks to LLMs.
 
 * Building AI-native software systems
 * Strengthening engineering fundamentals and problem solving
+* A side-project that is coming soon!
 
 #### Highlights
 
-* [AI Content Pipeline](/dissertation) - Local-first multimodal content creation system
-* [Writing](/blog/) -  Long-form articles on engineering, AI, and technology
-* [Critical Rendering Path: Foundations](/blog/critical-rendering-path-foundations) - Browser rendering pipeline deep dive
-  
+* [AI Content Harness](/dissertation) - Local-first multimodal content creation system
+* [Critical Rendering Path: Foundations](https://pagarevijayy.substack.com/p/critical-rendering-path-the-foundation) - Browser rendering pipeline deep dive
+* [Writing](/blog/) -  Long-form articles on engineering, AI, and technology  
 
 ---
 

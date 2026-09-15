@@ -5,6 +5,7 @@ featured_image: "images/dsa.png"
 tags: ["DSA", "Engineering"]
 description: "A guide to derive time complexity"
 ---
+> Note: Co-written with AI • Edited by Vijay
 
 Coming up with the brute-force time complexity of an algorithm is about identifying the **worst-case scenario** by counting the total number of operations the computer must perform to reach a solution.
 

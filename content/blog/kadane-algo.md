@@ -6,6 +6,8 @@ description = "A deep dive into the local vs. global optimization strategy for s
 tags = ["dsa", "engineering"]
 +++
 
+> Note: Co-written with AI • Edited by Vijay
+
 Kadane’s Algorithm is a classic dynamic programming technique used to find the Maximum Subarray Sum within a one-dimensional array of numbers. It’s famous for its efficiency, turning what could be a brute-force $O(N^2)$ problem into a sleek $O(N)$ linear scan.
 
 ---

@@ -92,6 +92,11 @@ ignoreErrors = ["error-disable-taxonomy"]
     weight = 1
 
   [[menu.main]]
+    name = "Projects"
+    url = "/projects/"
+    weight = 10
+
+  [[menu.main]]
     name = "Work"
     url = "/work/"
     weight = 20
@@ -99,6 +104,11 @@ ignoreErrors = ["error-disable-taxonomy"]
   [[menu.main]]
     name = "Writing"
     url = "/blog/"
+    weight = 30
+
+  [[menu.main]]
+    name = "Collaborate"
+    url = "/collaborate/"
     weight = 40
 
 #  [[menu.main]]

@@ -1,0 +1,24 @@
+{{ define "main" }}
+<section class="page-header-block">
+  <p class="eyebrow">VIJAY PAGARE / PROJECTS</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.description }}
+  <p class="page-lead">{{ . }}</p>
+  {{ end }}
+  <div class="meta-line">{{ len .Pages }} featured builds · Problem framing, architecture &amp; tradeoffs</div>
+</section>
+
+<section class="section-block">
+  <div class="projects-grid">
+    {{ range .Pages.ByWeight }}
+      {{ partial "project-card.html" . }}
+    {{ end }}
+  </div>
+
+  {{ if .Content }}
+  <div class="archive-list editorial-body">
+    {{ .Content }}
+  </div>
+  {{ end }}
+</section>
+{{ end }}

@@ -9,7 +9,7 @@
     </i>
 </p>
 {{ end }} {{ end }}
-<content> {{ .Content }} </content>
+<content{{ if .Params.editorial }} class="editorial-body"{{ end }}> {{ .Content }} </content>
 
 {{ if (.Param "enablePostNavigator")}} {{- partial "post_navigator.html" . -}}
 {{ end }}

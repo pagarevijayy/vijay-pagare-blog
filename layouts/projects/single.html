@@ -1,0 +1,63 @@
+{{ define "main" }}
+<section class="page-header-block">
+  <div style="margin-bottom: 0.75rem;">
+    <a href="{{ "/projects/" | relURL }}" class="section-link">← Projects</a>
+  </div>
+  <div class="meta-line">
+    {{ with .Params.category }}{{ upper . }} · {{ end }}{{ .Params.status | default "Active" }}{{ with .Params.year }} · {{ . }}{{ end }}
+  </div>
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.description }}
+  <p class="page-lead">{{ . }}</p>
+  {{ end }}
+
+  {{ if or .Params.live_url .Params.github_url }}
+  <div class="cta-row">
+    {{ with .Params.live_url }}
+    <a class="btn btn-primary" href="{{ . }}" {{ if hasPrefix . "http" }}target="_blank" rel="noopener noreferrer"{{ end }}>Live site ↗</a>
+    {{ end }}
+    {{ with .Params.github_url }}
+    <a class="btn btn-secondary" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    {{ end }}
+  </div>
+  {{ end }}
+</section>
+
+<article class="editorial-body">
+  {{ .Content }}
+</article>
+
+{{ with .Params.tech }}
+<section class="tech-section">
+  <p class="section-label">Technology</p>
+  <div class="pill-row">
+    {{ range . }}
+    <span class="pill">{{ . }}</span>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ $pages := .CurrentSection.Pages.ByWeight }}
+{{ if gt (len $pages) 1 }}
+  {{ $next := index $pages 0 }}
+  {{ $found := false }}
+  {{ range $i, $p := $pages }}
+    {{ if and (not $found) (eq $p.RelPermalink $.RelPermalink) }}
+      {{ $nextIndex := mod (add $i 1) (len $pages) }}
+      {{ $next = index $pages $nextIndex }}
+      {{ $found = true }}
+    {{ end }}
+  {{ end }}
+  <a class="next-project-card" href="{{ $next.RelPermalink }}">
+    <div>
+      <p class="section-label" style="margin-bottom: 0.2rem;">Next</p>
+      <p class="next-project-title">{{ $next.Title }}</p>
+      {{ with $next.Params.description }}
+      <p class="next-project-desc">{{ . }}</p>
+      {{ end }}
+    </div>
+    <span class="section-link">→</span>
+  </a>
+{{ end }}
+{{ end }}

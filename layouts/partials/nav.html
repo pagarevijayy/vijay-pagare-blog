@@ -1,3 +1,5 @@
+{{ $current := . }}
 {{ range .Site.Menus.main }}
-<a href="{{ .URL }}" {{ if .Params.external }}target="_blank" rel="noopener" {{ end }}>{{ .Name }}</a>
+{{ $isActive := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) (and (eq .URL "/") $current.IsHome) (and (ne .URL "/") (hasPrefix $current.RelPermalink .URL)) }}
+<a href="{{ .URL }}" class="{{ if $isActive }}active{{ end }}" {{ if .Params.external }}target="_blank" rel="noopener" {{ end }}>{{ .Name }}</a>
 {{ end }}

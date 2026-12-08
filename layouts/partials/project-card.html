@@ -1,0 +1,44 @@
+{{- $status := .Params.status | default "Active" -}}
+{{- $statusClass := "" -}}
+{{- if eq (lower $status) "active" -}}
+  {{- $statusClass = "status-active" -}}
+{{- else if eq (lower $status) "in progress" -}}
+  {{- $statusClass = "status-in-progress" -}}
+{{- end -}}
+
+<article class="project-card">
+  <div>
+    <div class="project-meta-top">
+      <div class="project-badges">
+        <span class="status-badge {{ $statusClass }}">{{ $status }}</span>
+        {{ with .Params.category }}<span>{{ upper . }}</span>{{ end }}
+      </div>
+      {{ with .Params.year }}<span>{{ . }}</span>{{ end }}
+    </div>
+
+    <h3 class="project-card-title">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h3>
+    {{ with .Params.description }}
+    <p class="project-card-desc">{{ . }}</p>
+    {{ end }}
+
+    {{ with .Params.tech }}
+    <div class="pill-row">
+      {{ range first 4 . }}
+      <span class="pill">{{ . }}</span>
+      {{ end }}
+      {{ if gt (len .) 4 }}
+      <span class="pill">+{{ sub (len .) 4 }}</span>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+
+  <div class="project-card-footer">
+    <a href="{{ .RelPermalink }}">View project →</a>
+    {{ with .Params.live_url }}
+    <a class="live-link" href="{{ . }}" {{ if hasPrefix . "http" }}target="_blank" rel="noopener noreferrer"{{ end }}>Live site ↗</a>
+    {{ end }}
+  </div>
+</article>

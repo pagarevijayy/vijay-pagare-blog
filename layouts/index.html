@@ -1,0 +1,89 @@
+{{ define "main" }}
+<section class="hero">
+  <p class="eyebrow">VIJAY PAGARE / PRODUCT &amp; AI ENGINEER</p>
+  <h1>
+    Building fast web systems
+    <span class="hero-muted">at the intersection of</span>
+    frontend performance, architecture, and AI.
+  </h1>
+  <p class="hero-lead">
+    Senior Software Engineer with 7+ years of production experience and an M.Tech in Software Engineering from BITS Pilani. I enjoy turning complex ideas into simple, reliable, high-speed software.
+  </p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="{{ "/projects/" | relURL }}">View projects →</a>
+    <a class="btn btn-secondary" href="{{ "/work/" | relURL }}">Work &amp; About</a>
+    <a class="btn btn-secondary" href="{{ "/collaborate/" | relURL }}">Collaborate</a>
+  </div>
+</section>
+
+{{ $featuredProjects := where (where .Site.RegularPages "Section" "projects") "Params.featured" true }}
+{{ if $featuredProjects }}
+<section class="section-block">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">SELECTED WORK</p>
+      <h2>Projects &amp; Experiments</h2>
+    </div>
+    <a class="section-link" href="{{ "/projects/" | relURL }}">All projects →</a>
+  </div>
+  <div class="projects-grid">
+    {{ range first 4 $featuredProjects.ByWeight }}
+      {{ partial "project-card.html" . }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+<section class="section-block">
+  <div class="about-preview-card">
+    <div>
+      <p class="eyebrow">ABOUT</p>
+      <h3>Engineering depth + product speed</h3>
+      <p>
+        Over the last 7+ years across startups and enterprise teams (Publicis Sapient / Medtronic, Propellor.ai, Eragap Ventures, Flexiloans), I've focused on Core Web Vitals, scalable frontend systems, and practical AI workflows.
+      </p>
+      <a class="section-link" href="{{ "/work/" | relURL }}">More about my work →</a>
+    </div>
+    <div>
+      <p class="eyebrow">CORE FOCUS</p>
+      <div class="pill-row" style="margin-bottom: 0;">
+        <span class="pill">TypeScript</span>
+        <span class="pill">React / Next.js</span>
+        <span class="pill">Web Performance</span>
+        <span class="pill">Three.js / WebGL</span>
+        <span class="pill">Frontend Architecture</span>
+        <span class="pill">Python / PyTorch</span>
+        <span class="pill">Local-First AI</span>
+        <span class="pill">Swift / Media Pipelines</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ $posts := where .Site.RegularPages "Section" "blog" }}
+{{ if $posts }}
+<section class="section-block">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">WRITING</p>
+      <h2>Recent Articles</h2>
+    </div>
+    <a class="section-link" href="{{ "/blog/" | relURL }}">All writing →</a>
+  </div>
+  <ul class="writing-list">
+    {{ range first 4 $posts }}
+    <li class="writing-item">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="writing-date">{{ .Date.Format "02 Jan 2006" }}</span>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+
+{{ if .Content }}
+<section class="section-block">
+  {{ .Content }}
+</section>
+{{ end }}
+{{ end }}

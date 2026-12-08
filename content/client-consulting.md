@@ -2,6 +2,7 @@
 title = "Work With Me"
 description = "Frontend Performance, Scalable Systems & AI Integrations"
 slug = "collaborate"
+editorial = true
 +++
 
 ## Build faster, smarter, and scalable products

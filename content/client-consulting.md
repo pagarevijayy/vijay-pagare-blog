@@ -21,7 +21,7 @@ If your product is slow, hard to scale, or needs AI capabilities — I can help.
 * Improve rendering and responsiveness
 * Fix performance bottlenecks in production apps
 
-👉 Example: Improved dashboard performance from **~5s → ~1.5s**
+👉 Examples: Improved production FCP from **4s → <1s** (TBT <50ms), dashboard load **~5s → ~1.5s**, and cut core operating costs by **65%** through re-architecture.
 
 ---
 

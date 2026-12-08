@@ -28,7 +28,7 @@ ignoreErrors = ["error-disable-taxonomy"]
 [params]
   # The "description" of your website. This is used in the meta data of your generated html.
 
-  description = "A home for my thoughts, insights, and learnings. I often write and wonder about tech, web dev, personal fitness, lifestyle, and spirituality."
+  description = "Senior Software Engineer (7+ yrs) & M.Tech from BITS Pilani. Engineering fast, reliable software across product systems, web performance, and applied AI."
   twitter = "pagarevijayy"
   github = "pagarevijayy"
 

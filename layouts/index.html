@@ -2,9 +2,9 @@
 <section class="hero">
   <p class="eyebrow">VIJAY PAGARE / PRODUCT &amp; AI ENGINEER</p>
   <h1>
-    Building fast web systems
+    Engineering fast, reliable software
     <span class="hero-muted">at the intersection of</span>
-    frontend performance, architecture, and AI.
+    product systems, web performance, and applied AI.
   </h1>
   <p class="hero-lead">
     Senior Software Engineer with 7+ years of production experience and an M.Tech in Software Engineering from BITS Pilani. I enjoy turning complex ideas into simple, reliable, high-speed software.
@@ -40,7 +40,7 @@
       <p class="eyebrow">ABOUT</p>
       <h3>Engineering depth + product speed</h3>
       <p>
-        Over the last 7+ years across startups and enterprise teams (Publicis Sapient / Medtronic, Propellor.ai, Eragap Ventures, Flexiloans), I've focused on Core Web Vitals, scalable frontend systems, and practical AI workflows.
+        Over the last 7+ years across startups and enterprise teams (Publicis Sapient / Medtronic, Propellor.ai, Eragap Ventures, Flexiloans), I've focused on Core Web Vitals, scalable web systems, and practical AI integrations.
       </p>
       <a class="section-link" href="{{ "/work/" | relURL }}">More about my work →</a>
     </div>
@@ -60,13 +60,14 @@
   </div>
 </section>
 
-{{ $posts := where .Site.RegularPages "Section" "blog" }}
+{{ $featuredPosts := where (where .Site.RegularPages "Section" "blog") "Params.featured" true }}
+{{ $posts := cond (gt (len $featuredPosts) 0) $featuredPosts (where .Site.RegularPages "Section" "blog") }}
 {{ if $posts }}
 <section class="section-block">
   <div class="section-header">
     <div>
       <p class="eyebrow">WRITING</p>
-      <h2>Recent Articles</h2>
+      <h2>Selected Articles</h2>
     </div>
     <a class="section-link" href="{{ "/blog/" | relURL }}">All writing →</a>
   </div>

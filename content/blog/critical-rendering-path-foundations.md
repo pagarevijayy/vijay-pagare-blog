@@ -4,6 +4,7 @@ date = "2026-07-31"
 description = "A practical guide to browser rendering, performance bottlenecks, and production optimisations."
 tags = ["engineering", "performance", "browser"]
 slug = "critical-rendering-path-foundations"
+featured = true
 +++
 
 > Note: Handcrafted article

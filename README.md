@@ -11,11 +11,16 @@ This is the source code for my personal website/blog built with [Hugo](https://g
 
 ## 🛠 Local Development
 
-1. **Clone the repository**  
+1. **Clone the repository (including the theme submodule)**  
    ```bash
-   git clone https://github.com/pagarevijayy/vijay-pagare-blog.git
+   git clone --recursive https://github.com/pagarevijayy/vijay-pagare-blog.git
    cd vijay-pagare-blog
    ```
+
+   > **Important:** The `hugo-bearblog` theme in `themes/hugo-bearblog` is a Git submodule. If you already cloned the repository without `--recursive`, initialize it before running Hugo, otherwise pages will not load locally (`found no layout file` warnings / missing `index.html`):
+   > ```bash
+   > git submodule update --init --recursive
+   > ```
 
 2. **Install Hugo**  
    Follow [Hugo installation instructions](https://gohugo.io/getting-started/installing/).

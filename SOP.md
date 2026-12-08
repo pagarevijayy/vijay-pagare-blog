@@ -6,6 +6,7 @@ This document outlines the standard process for writing, previewing, and deployi
 
 ## 1. Setup
 - Hugo is installed locally.
+- The `themes/hugo-bearblog` Git submodule is initialized (`git clone --recursive` or `git submodule update --init --recursive`). Without it, `hugo server -D` will fail to render pages locally (`found no layout file` warnings).
 - `/public` is in `.gitignore`.
 - Vercel project is linked to your GitHub repo.
 - Vercel build command: `hugo --gc --cleanDestinationDir --minify`

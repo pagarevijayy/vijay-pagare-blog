@@ -72,4 +72,4 @@ I bring that same systems discipline to **AI-native software**: treating LLMs an
 
 ## Currently
 
-Building local-first AI workflows and interactive systems, and open to **Staff / Senior Software Engineer, Product Engineering, and Applied AI Systems roles** as well as select consulting engagements. See [Collaborate](/collaborate/) or reach out on [LinkedIn](https://www.linkedin.com/in/pagarevijayy/).
+Building local-first AI workflows and interactive systems, and open to **Staff / Senior Software Engineer, Product Engineering, and Applied AI Systems roles** as well as select consulting engagements. See [Collaborate](/collaborate/), email [vijay@vijaypagare.in](mailto:vijay@vijaypagare.in), or reach out on [LinkedIn](https://www.linkedin.com/in/pagarevijayy/).

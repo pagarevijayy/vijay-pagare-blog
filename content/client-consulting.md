@@ -81,5 +81,5 @@ I don’t just write code — I solve product and system problems.
 
 If you're building something interesting or facing performance / scaling challenges:
 
-📩 Reach out on [LinkedIn](https://www.linkedin.com/in/pagarevijayy/)
+📩 Email [vijay@vijaypagare.in](mailto:vijay@vijaypagare.in), reach out on [LinkedIn](https://www.linkedin.com/in/pagarevijayy/),
 or explore my [Blog](/blog/) to understand how I think.

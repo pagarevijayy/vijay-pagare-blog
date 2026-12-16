@@ -51,8 +51,18 @@
       "permanent": true
     },
     {
-      "source": "/resume",
-      "destination": "https://drive.google.com/file/d/1f7GFKI5J12cm7RKz486Wz1NsY2P7m2FF/view",
+      "source": "/(resume|resume-fe)",
+      "destination": "https://drive.google.com/file/d/1jE7AoaAHGdzXd3FBERgLd4aSvUExuWIQ/view?usp=drivesdk",
+      "permanent": false
+    },
+    {
+      "source": "/resume-fde",
+      "destination": "https://drive.google.com/file/d/1Fb_oVbW2ld_j0piosTCYtRccyInNZC5b/view?usp=drivesdk",
+      "permanent": false
+    },
+    {
+      "source": "/resume-swe",
+      "destination": "https://drive.google.com/file/d/1IoM1Wql-oMWPqOrX1qi1qA3a_JiX1k_3/view?usp=drivesdk",
       "permanent": false
     },
     {

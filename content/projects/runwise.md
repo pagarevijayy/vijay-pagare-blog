@@ -1,37 +1,39 @@
 +++
 title = "RunWise"
-description = "SSR-prerendered early-access platform for a personalized 5K + Apple Watch haptic running coach."
+description = "Cross-platform 5K/10K adaptive running coach sharing one pure TypeScript engine across mobile, Vite SSR web, and SwiftUI watchOS."
 status = "Active"
 category = "Product"
 year = "2026"
-featured = false
-weight = 5
-tech = ["React", "Vite SSR", "Tailwind CSS", "Supabase", "PostgreSQL RLS", "PostHog"]
+featured = true
+weight = 2
+tech = ["TypeScript", "Expo / React Native", "React + Vite SSR", "SwiftUI watchOS", "Supabase", "PostgreSQL RLS", "PostHog"]
 live_url = "https://runwise.co.in"
 +++
 
 ## Overview
 
-RunWise (`runwise.co.in`) is the market-validation and early-access platform for a personalized beginner and returning-runner 5K coaching app combining adaptive phone training plans with Apple Watch wrist-guided haptic workouts.
+RunWise (`runwise.co.in`) is a cross-platform 5K/10K adaptive running coach platform combining **Expo / React Native** mobile apps, a **React + Vite SSR** web builder and landing platform, and **SwiftUI watchOS** wrist-guided workouts—all powered by one shared pure TypeScript coaching engine.
 
 ## Why I Built It
 
-Before investing months into native WatchOS and mobile app builds, I wanted a fast, SEO-indexed, instrumentation-backed validation funnel to test positioning, smartwatch ownership overlap, and willingness to pay among beginner runners.
+Beginner and returning runners rarely stick to static PDFs or generic pace calculators, while building separate plan-generation logic across web, mobile, and watch targets creates subtle pacing bugs. I wanted a single deterministic coaching core paired with a fast, instrumentation-backed web funnel (`runwise.co.in`).
 
 ## What I Was Exploring
 
-- Custom **Vite SSR static prerendering** (`src/entry-server.jsx` → `dist/index.html`) for instant first paint and full crawlability without adopting a heavier meta-framework.
-- End-to-end funnel telemetry combining **PostHog** behavioral events with structured **Supabase PostgreSQL** waitlists protected by Row-Level Security (RLS).
+- Sharing **one pure TypeScript domain engine**—periodized plan generation, pace zones, wall-clock-safe workout state machine, and spike-filtered GPS metrics—across Expo/React Native, React + Vite SSR web builder, and SwiftUI watchOS targets.
+- Custom **Vite SSR static prerendering** (`src/entry-server.jsx` → `dist/index.html`) for instant first paint and full SEO crawlability without adopting a heavier meta-framework.
+- Feature-flagged **Razorpay UPI checkout** and waitlist capture backed by **Supabase PostgreSQL Row-Level Security (RLS)** and **Edge Functions**, paired with **PostHog** funnel telemetry.
 
 ## How It Works
 
-A custom build pipeline compiles both client and SSR bundles (`vite build` + `vite build --ssr`), prerenders static HTML alongside `sitemap.xml`, `robots.txt`, and Schema.org/OG metadata, and submits structured early-access survey responses directly to Supabase (`early_access_signups` with anonymous insert RLS policy, UTM attribution, and smartwatch/goal segmentation).
+A shared pure TypeScript engine computes periodized training blocks, adaptive pace zones, and wall-clock-safe workout transitions without clock-drift bugs. On the web, a custom build pipeline compiles client and SSR bundles (`vite build` + `vite build --ssr`), prerenders static HTML alongside `sitemap.xml`, `robots.txt`, and Schema.org/OG metadata, and persists structured signups and feature-flagged Razorpay UPI checkout state via Supabase Edge Functions and PostgreSQL RLS policies.
 
 ## Interesting Problems
 
+- **Wall-Clock-Safe Workout State & GPS Filtering:** Ensuring interval timers stay accurate across backgrounding/sleep transitions while smoothing noisy GPS distance/pace spikes on device.
 - **Zero-Framework SSR SEO:** Achieving static-HTML speed, rich Schema.org metadata, and clean hydration on a lightweight React + Vite stack.
-- **Secure Anonymous Signups:** Locking down Supabase Postgres tables with strict RLS insert-only policies so client submissions cannot read or mutate other signups.
+- **Secure Client Submissions & Checkout:** Locking down Supabase Postgres tables with strict RLS policies and handling payment verification inside Edge Functions.
 
 ## Current Status
 
-Live validation funnel deployed at `runwise.co.in` with PostHog analytics and Supabase signup capture. *(Source repository kept private.)*
+Live platform and web builder at `runwise.co.in` with PostHog analytics, Supabase Edge Functions + RLS, and cross-platform coaching clients. *(Source repository kept private.)*

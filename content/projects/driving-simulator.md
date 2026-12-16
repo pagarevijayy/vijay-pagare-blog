@@ -5,7 +5,7 @@ status = "Active"
 category = "3D Web App"
 year = "2026"
 featured = true
-weight = 2
+weight = 3
 tech = ["TypeScript", "React", "Three.js", "React Three Fiber", "Zustand", "Tailwind CSS", "Puppeteer"]
 github_url = "https://github.com/pagarevijayy/driving-simulator"
 +++

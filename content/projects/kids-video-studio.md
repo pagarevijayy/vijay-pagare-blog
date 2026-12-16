@@ -5,7 +5,7 @@ status = "Active"
 category = "Media Pipeline"
 year = "2026"
 featured = true
-weight = 3
+weight = 4
 tech = ["Swift", "CoreGraphics", "Python", "TTS", "Audio Synthesis", "CLI"]
 github_url = "https://github.com/pagarevijayy/kids-video-studio"
 +++

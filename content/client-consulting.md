@@ -25,19 +25,20 @@ If your product is slow, hard to scale, or needs AI capabilities — I can help.
 
 ---
 
-### 🏗 Scalable Frontend Architecture
+### 🏗 Scalable Frontend & Integration Architecture
 
-* Modular, maintainable frontend systems
-* Refactoring messy codebases into clean architecture
-* Designing for long-term scalability
+* Modular, maintainable frontend systems and component design systems
+* API contract reconciliation, caching layers, and thundering-herd prevention
+* Refactoring legacy codebases into clean, tested (`90%+` coverage) architecture
+* WCAG 2.0 Level AA accessibility and cross-vendor reliability
 
 ---
 
-### 🧠 AI Integration (Early but Fast-Moving)
+### 🧠 Applied AI & Multimodal Systems
 
-* Integrating LLMs into existing products
-* Building AI-powered workflows and features
-* Exploring local-first / privacy-first AI setups
+* Integrating LLMs, VLMs, and speech/OCR pipelines into real product workflows
+* Designing local-first / privacy-first AI systems with memory & latency benchmarks
+* Building deterministic automation and evaluation pipelines around AI models
 
 ---
 
@@ -60,7 +61,7 @@ If your product is slow, hard to scale, or needs AI capabilities — I can help.
 
 ## Why work with me
 
-* 7+ years building production-grade systems
+* 7.5+ years building production-grade systems
 * Experience across startups and enterprise
 * Strong focus on **performance + scalability**
 * High ownership and fast execution

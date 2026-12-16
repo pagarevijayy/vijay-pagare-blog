@@ -52,17 +52,17 @@
     },
     {
       "source": "/(resume|resume-fe)",
-      "destination": "https://drive.google.com/file/d/1jE7AoaAHGdzXd3FBERgLd4aSvUExuWIQ/view?usp=drivesdk",
+      "destination": "https://drive.google.com/file/d/1jE7AoaAHGdzXd3FBERgLd4aSvUExuWIQ/view",
       "permanent": false
     },
     {
       "source": "/resume-fde",
-      "destination": "https://drive.google.com/file/d/1Fb_oVbW2ld_j0piosTCYtRccyInNZC5b/view?usp=drivesdk",
+      "destination": "https://drive.google.com/file/d/1lgdaDY4jA9TTIUKOHpxNbhD0AU-UI7dv/view",
       "permanent": false
     },
     {
       "source": "/resume-swe",
-      "destination": "https://drive.google.com/file/d/1IoM1Wql-oMWPqOrX1qi1qA3a_JiX1k_3/view?usp=drivesdk",
+      "destination": "https://drive.google.com/file/d/1Q_bBg_sLEV7wl5mMog-qvWpjrzVoL353/view",
       "permanent": false
     },
     {

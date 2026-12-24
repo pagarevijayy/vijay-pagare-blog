@@ -719,5 +719,6 @@
         }
     }
 </style>
+{{ partial "syntax_styles.html" . }}
 {{ partial "notification-banner.html" . }} {{ if or .Params.math (eq
 .Site.Params.math true) }} {{ partial "math.html" . }} {{ end }}

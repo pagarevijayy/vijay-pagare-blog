@@ -1,40 +1,33 @@
 +++
 title = "RunWise"
-description = "Full-stack adaptive 5K/10K running coach (Expo RN, Vite PWA, SwiftUI watchOS, shared TS engine, Supabase RLS & UPI payments)."
+description = "Cross-platform 5K/10K adaptive running coach sharing one pure TypeScript engine across a mobile-first web PWA, Expo mobile app, and SwiftUI watchOS companion."
 status = "Active"
 category = "Product"
 year = "2026"
 featured = true
 weight = 2
-tech = ["TypeScript", "Expo / React Native", "React + Vite SSR", "SwiftUI watchOS", "Supabase", "PostgreSQL RLS", "PostHog"]
+tech = ["TypeScript", "Expo / React Native", "React + Vite", "SwiftUI watchOS", "HealthKit", "Supabase", "PostgreSQL RLS", "Razorpay UPI", "PostHog"]
 live_url = "https://runwise.co.in"
-github_url = "https://github.com/pagarevijayy/runwise-platform"
 +++
 
 ## Overview
 
-RunWise (`runwise.co.in`) is a cross-platform 5K/10K adaptive running coach platform combining **Expo / React Native** mobile apps, a **React + Vite SSR** web builder and landing platform, and **SwiftUI watchOS** wrist-guided workouts—all powered by one shared pure TypeScript coaching engine.
+RunWise (`runwise.co.in`) is an adaptive 5K/10K running coach built across a **mobile-first Live Run Coach PWA** (`web/`), an **Expo / React Native** mobile app (`mobile/`), and a standalone **SwiftUI watchOS** companion (`watch/`) — all sharing one pure TypeScript domain engine (`api/src/`).
+
+→ **Read the full engineering breakdown:** [Building RunWise: Engineering a Cross-Platform Running Coach with One Core Engine](/blog/runwise-engineering-case-study/)
 
 ## Why I Built It
 
-Beginner and returning runners rarely stick to static PDFs or generic pace calculators, while building separate plan-generation logic across web, mobile, and watch targets creates subtle pacing bugs. I wanted a single deterministic coaching core paired with a fast, instrumentation-backed web funnel (`runwise.co.in`).
+Beginner and returning runners rarely stick to static PDFs or generic pace calculators, while rewriting workout rules, timers, and GPS math separately across web, mobile, and watch introduces subtle pacing bugs. I wanted one deterministic coaching core with local-first offline execution and zero-friction onboarding.
 
-## What I Was Exploring
+## Key Engineering Highlights
 
-- Sharing **one pure TypeScript domain engine**—periodized plan generation, pace zones, wall-clock-safe workout state machine, and spike-filtered GPS metrics—across Expo/React Native, React + Vite SSR web builder, and SwiftUI watchOS targets.
-- Custom **Vite SSR static prerendering** (`src/entry-server.jsx` → `dist/index.html`) for instant first paint and full SEO crawlability without adopting a heavier meta-framework.
-- Feature-flagged **Razorpay UPI checkout** and waitlist capture backed by **Supabase PostgreSQL Row-Level Security (RLS)** and **Edge Functions**, paired with **PostHog** funnel telemetry.
-
-## How It Works
-
-A shared pure TypeScript engine computes periodized training blocks, adaptive pace zones, and wall-clock-safe workout transitions without clock-drift bugs. On the web, a custom build pipeline compiles client and SSR bundles (`vite build` + `vite build --ssr`), prerenders static HTML alongside `sitemap.xml`, `robots.txt`, and Schema.org/OG metadata, and persists structured signups and feature-flagged Razorpay UPI checkout state via Supabase Edge Functions and PostgreSQL RLS policies.
-
-## Interesting Problems
-
-- **Wall-Clock-Safe Workout State & GPS Filtering:** Ensuring interval timers stay accurate across backgrounding/sleep transitions while smoothing noisy GPS distance/pace spikes on device.
-- **Zero-Framework SSR SEO:** Achieving static-HTML speed, rich Schema.org metadata, and clean hydration on a lightweight React + Vite stack.
-- **Secure Client Submissions & Checkout:** Locking down Supabase Postgres tables with strict RLS policies and handling payment verification inside Edge Functions.
+- **Shared pure TypeScript core (`api/src/`):** Periodized plan generation, pace zones, wall-clock-safe workout state machine, GPS drift/spike filtering, and idempotent guest-to-cloud migration.
+- **Standalone watchOS companion (`watch/`):** `HKWorkoutSession`, `HKLiveWorkoutBuilder`, `HKWorkoutRouteBuilder`, `.duckOthers` voice coaching, live HR zones, MapKit route view, and `WatchConnectivity` sync via `WatchBridge`.
+- **Local-first offline sync & RLS:** Workouts save locally with no login wall and merge idempotently into Supabase PostgreSQL (protected by Row-Level Security) on sign-in.
+- **Feature-flagged UPI checkout:** Interchangeable `MockUpiAdapter` and Razorpay Supabase Edge Functions with HMAC-SHA256 signature verification.
+- **Zero-cost maps & automated QA:** Leaflet + Esri/OpenStreetMap route maps, `node --test` domain tests, standalone Swift math tests, and headless Chromium E2E verification.
 
 ## Current Status
 
-Live platform and web coach PWA at `runwise.co.in` (`app.runwise.co.in`) with PostHog funnel telemetry, Supabase Edge Functions + PostgreSQL RLS, idempotent guest-to-cloud migration, zero-key Leaflet + OpenStreetMap route maps, and cross-platform coaching clients. Open source at [pagarevijayy/runwise-platform](https://github.com/pagarevijayy/runwise-platform).
+Landing page live at `runwise.co.in` with early-access capture and PostHog telemetry. Core web PWA, mobile app, backend, and watchOS simulator builds are verified by automated tests; outdoor locked-screen runs, physical Apple Watch field testing, and live Razorpay activation are next. *(Source repositories kept private — happy to screen-share a walkthrough.)*

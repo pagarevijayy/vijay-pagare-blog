@@ -82,12 +82,12 @@
     },
     {
       "source": "/app/weekly",
-      "destination": "https://weekly.technologypro.in",
+      "destination": "https://weekly-work-tracker.vercel.app",
       "permanent": true
     },
     {
       "source": "/app/ezcreatives",
-      "destination": "https://ezcreatives.technologypro.in",
+      "destination": "https://app-ezcreatives.vercel.app/",
       "permanent": true
     },
     {
@@ -123,6 +123,41 @@
     {
       "source": "/app/calm-landing",
       "destination": "https://pagarevijayy.github.io/calm-landing-page-clone/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/brute-force-complexity/",
+      "destination": "/blog/big-o-calculations/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/caching-types-patterns-and-trade-offs/",
+      "destination": "/blog/memory-caching-101/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/overview-system-design/",
+      "destination": "/diary/system-design-overview/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/crossed-95-wpm/",
+      "destination": "/diary/crossed-95-wpm/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/weekly-progress-tracker/",
+      "destination": "/diary/weekly-progress-tracker/",
       "permanent": true
     }
   ]

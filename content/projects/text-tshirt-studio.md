@@ -7,7 +7,7 @@ year = "2025"
 featured = false
 weight = 8
 tech = ["TypeScript", "React", "Vite", "UI Engineering"]
-live_url = "https://tdesigner.technologypro.in"
+live_url = "https://tshirt-text-studio.vercel.app/"
 github_url = "https://github.com/pagarevijayy/text-tshirt-studio"
 +++
 

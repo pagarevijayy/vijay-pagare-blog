@@ -1,7 +1,7 @@
 +++
 title = "Kids Video Studio"
 description = "Code-driven Swift CoreGraphics 30fps renderer and Python TTS/audio pipeline for 16:9 and 9:16 videos."
-status = "Active"
+status = "Shipped"
 category = "Media Pipeline"
 year = "2026"
 featured = true

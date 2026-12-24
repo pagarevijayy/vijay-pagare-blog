@@ -1,7 +1,7 @@
 +++
 title = "Ezcreatives"
 description = "Browser-based social media creative automation tool built with Next.js, React, and Tailwind CSS."
-status = "Active"
+status = "Shipped"
 category = "Web App"
 year = "2022"
 featured = false

@@ -1,42 +1,44 @@
 +++
 title = "Practice Parking 3D"
-description = "India-first 3D browser driving and parking simulator with right-hand-drive physics and 9 drills."
+description = "3D browser driving & parking simulator with 10 drills + Free Drive, RHD/LHD modes, 5 live WebGL camera viewports, and Exam Mode."
 status = "Active"
 category = "3D Web App"
 year = "2026"
 featured = true
 weight = 3
 tech = ["TypeScript", "React", "Three.js", "React Three Fiber", "Zustand", "Tailwind CSS", "Puppeteer"]
+live_url = "https://driving.technologypro.in/"
 github_url = "https://github.com/pagarevijayy/driving-simulator"
 +++
 
 ## Overview
 
-Practice Parking is an India-first browser 3D driving and parking simulator built around right-hand-drive (RHD) hatchback geometry, left-side traffic, and metric spatial cues. It ships with Free Drive plus 9 structured parking/manoeuvre drills across Practice and Exam modes.
+Practice Parking (`driving.technologypro.in`) is a zero-backend, real-time 3D browser driving and parking simulator built around **10 structured manoeuvres + infinite Free Drive**, supporting both **Right-Hand Drive (India, UK, AU)** and **Left-Hand Drive (US, EU)** traffic, **3 parametric vehicle profiles** (Hatchback, Sedan, SUV), closed-loop `1×`/`2×` automated demos, and **Exam Mode**.
 
 ## Why I Built It
 
-Most browser driving games assume left-hand-drive vehicles and US/EU road layouts. Learners in India rarely have an interactive way to practice mirror judgement, kerb alignment, hill-start rollback, and tight parallel/reverse parking from a realistic RHD cockpit perspective.
+Most browser driving games omit realistic mirror judgement and assume US/EU left-hand-drive layouts. Learners rarely have a zero-install, cockpit-accurate way to practice parallel parking, 90° bay alignment, reverse S-curve corridors, and hill-start rollback from real mirror sightlines.
 
 ## What I Was Exploring
 
-- Building responsive 60fps 3D vehicle simulation and cockpit mirrors in React + WebGL without React re-render bottlenecks.
-- Modeling clean contracts between deterministic vehicle physics, drill evaluation state, and 3D scene rendering.
-- Automated headless browser smoke verification (`Puppeteer`) for WebGL/Three.js applications.
+- Running 5 live offscreen WebGL viewports (left/right ORVMs, center IRVM, 360° minimap, and auto-activating reverse camera) inside a **single WebGL context** at 60 fps.
+- Decoupling hot-loop physics and mesh transforms from React state reconciliation.
+- Automated headless WebGL E2E verification (`Puppeteer` + SwiftShader) asserting drill spawn poses, physics invariants, and mobile layout bounds.
 
 ## How It Works
 
 The codebase cleanly separates simulation, rendering, drills, and UI:
 
-- **Simulation (`src/sim/`):** Bicycle-model arcade physics, shared road/curb/lane geometry contracts (`road.ts`), and `TrafficConfiguration` (`config.ts`) driving RHD and left-hand traffic rules.
-- **3D Scene (`src/three/`):** Procedural bevelled RHD hatchback, live Driver View reflective mirrors, 4 switchable cameras (Driver, Top, Chase, Reverse), and 96 m recycled Free Drive road tiles.
-- **Drills & HUD (`src/drills/`, `src/ui/`):** 9 manoeuvre contracts with collision-aware scoring, Exam freeze/retry, Hill Start rollback, and keyboard + SVG steering-wheel touch controls.
+- **Simulation (`src/sim/`):** Pure TypeScript Ackermann bicycle dynamics with speed-aware progressive steering, road-grade gravity for Hill Start rollback, 2D Oriented Bounding Box SAT collision (`obbIntersect`), 9-iteration binary-search impact clamping, and 6-zone centimeter proximity sensing.
+- **5-Camera Single-Context WebGL Pipeline (`src/three/InCarCameras.tsx`):** Renders 3 live horizontally mirrored ORVM/IRVM mirrors, a 360° overhead minimap, and a reverse camera with dynamic steering lines into offscreen `THREE.WebGLRenderTarget` buffers—composited with a custom GLSL `roundedBoxSDF` bezel shader and ACES Filmic tone matching.
+- **Drills & Streaming World (`src/drills/`, `src/three/StreamingRoadWorld.tsx`):** 10 manoeuvre contracts (Parallel, 90° Reverse/Forward Bay, 45° Angled, Tight-Spot Exit, Reverse S-Curve, 3-Point Turn, U-Turn, 8% Hill Start, Curb Reverse) driven by a closed-loop autopilot sharing the exact same `DriveInput` path as human players, plus a 9-tile (`96 m`) `InstancedMesh` streaming Free Drive ring.
 
 ## Interesting Problems
 
-- **Decoupling 60fps Render Loops from React UI:** Running physics and mesh transforms inside `useFrame` while throttling Zustand store updates to ~10 Hz keeps the HUD responsive without triggering 60fps React reconciliation overhead.
-- **Live RHD Mirror Geometry:** Rendering accurate side/rear mirror sightlines inside a single WebGL canvas while keeping frame times smooth on laptop GPUs.
+- **Decoupling 60 FPS Simulation from 20 Hz HUD:** Mutating a non-reactive `sim` object inside `useFrame` while throttling Zustand UI snapshots to ~20 Hz avoids React reconciliation and GC pressure in the hot loop.
+- **Zero-Allocation Streaming World:** Recycling a fixed 9-tile sliding ring of `THREE.InstancedMesh` props deterministically by world tile ID keeps Free Drive memory flat.
+- **Draggable Live Mirrors:** Keeping all 5 WebGL viewports and coaching panels draggable anywhere on screen while staying synchronized with the orthographic composite pass.
 
 ## Current Status
 
-Active v0.1 prototype with all 9 drills, Free Drive, and headless smoke tests live in the repository. Planned next milestones include manoeuvre-specific coaching phases and GLTF vehicle assets.
+Live and publicly playable at [driving.technologypro.in](https://driving.technologypro.in/) with all 10 drills, Free Drive, RHD/LHD switching, Watch Demo, Exam Mode, mobile touch controls, and headless WebGL E2E smoke tests.

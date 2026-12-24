@@ -1,7 +1,7 @@
 +++
 title = "Weekly Work Tracker"
 description = "Privacy-first weekly task tracker with browser persistence, P2P cross-device sync, and Playwright E2E tests."
-status = "Active"
+status = "Shipped"
 category = "Tool"
 year = "2025"
 featured = false

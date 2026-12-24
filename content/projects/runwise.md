@@ -1,6 +1,6 @@
 +++
 title = "RunWise"
-description = "Cross-platform 5K/10K adaptive running coach sharing one pure TypeScript engine across mobile, Vite SSR web, and SwiftUI watchOS."
+description = "Full-stack adaptive 5K/10K running coach (Expo RN, Vite PWA, SwiftUI watchOS, shared TS engine, Supabase RLS & UPI payments)."
 status = "Active"
 category = "Product"
 year = "2026"
@@ -8,6 +8,7 @@ featured = true
 weight = 2
 tech = ["TypeScript", "Expo / React Native", "React + Vite SSR", "SwiftUI watchOS", "Supabase", "PostgreSQL RLS", "PostHog"]
 live_url = "https://runwise.co.in"
+github_url = "https://github.com/pagarevijayy/runwise-platform"
 +++
 
 ## Overview
@@ -36,4 +37,4 @@ A shared pure TypeScript engine computes periodized training blocks, adaptive pa
 
 ## Current Status
 
-Live platform and web builder at `runwise.co.in` with PostHog analytics, Supabase Edge Functions + RLS, and cross-platform coaching clients. *(Source repository kept private.)*
+Live platform and web coach PWA at `runwise.co.in` (`app.runwise.co.in`) with PostHog funnel telemetry, Supabase Edge Functions + PostgreSQL RLS, idempotent guest-to-cloud migration, zero-key Leaflet + OpenStreetMap route maps, and cross-platform coaching clients. Open source at [pagarevijayy/runwise-platform](https://github.com/pagarevijayy/runwise-platform).

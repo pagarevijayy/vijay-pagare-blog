@@ -1,7 +1,7 @@
 +++
 title = "AI Content Harness"
 description = "Local-first multimodal CV & NLP pipeline turning source videos into 9:16 social reels."
-status = "Active"
+status = "Shipped"
 category = "AI System"
 year = "2026"
 featured = true

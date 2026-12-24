@@ -1,7 +1,7 @@
 +++
 title = "Plagiarism API & Rate Limiter"
 description = "Python plagiarism detection API with Flask, Kong Gateway, token/leaky-bucket rate limiters, and ML classifier."
-status = "Active"
+status = "Shipped"
 category = "Backend & ML"
 year = "2025"
 featured = false

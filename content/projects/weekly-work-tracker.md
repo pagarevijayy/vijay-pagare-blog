@@ -7,7 +7,7 @@ year = "2025"
 featured = false
 weight = 5
 tech = ["JavaScript", "Node.js", "P2P Sync", "LocalStorage", "Playwright"]
-live_url = "https://weekly.technologypro.in"
+live_url = "https://weekly-work-tracker.vercel.app"
 github_url = "https://github.com/pagarevijayy/weekly-work-tracker"
 +++
 

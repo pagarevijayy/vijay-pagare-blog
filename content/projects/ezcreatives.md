@@ -7,7 +7,7 @@ year = "2022"
 featured = false
 weight = 7
 tech = ["Next.js", "React", "Tailwind CSS", "Frontend"]
-live_url = "https://ezcreatives.technologypro.in"
+live_url = "https://app-ezcreatives.vercel.app/"
 github_url = "https://github.com/pagarevijayy/ezcreatives-app"
 +++
 

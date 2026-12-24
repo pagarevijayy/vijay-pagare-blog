@@ -7,13 +7,13 @@ year = "2026"
 featured = true
 weight = 3
 tech = ["TypeScript", "React", "Three.js", "React Three Fiber", "Zustand", "Tailwind CSS", "Puppeteer"]
-live_url = "https://driving.technologypro.in/"
+live_url = "https://driving.vijaypagare.in/"
 github_url = "https://github.com/pagarevijayy/driving-simulator"
 +++
 
 ## Overview
 
-Practice Parking (`driving.technologypro.in`) is a zero-backend, real-time 3D browser driving and parking simulator built around **10 structured manoeuvres + infinite Free Drive**, supporting both **Right-Hand Drive (India, UK, AU)** and **Left-Hand Drive (US, EU)** traffic, **3 parametric vehicle profiles** (Hatchback, Sedan, SUV), closed-loop `1×`/`2×` automated demos, and **Exam Mode**.
+Practice Parking (`driving.vijaypagare.in`) is a zero-backend, real-time 3D browser driving and parking simulator built around **10 structured manoeuvres + infinite Free Drive**, supporting both **Right-Hand Drive (India, UK, AU)** and **Left-Hand Drive (US, EU)** traffic, **3 parametric vehicle profiles** (Hatchback, Sedan, SUV), closed-loop `1×`/`2×` automated demos, and **Exam Mode**.
 
 ## Why I Built It
 
@@ -41,4 +41,4 @@ The codebase cleanly separates simulation, rendering, drills, and UI:
 
 ## Current Status
 
-Live and publicly playable at [driving.technologypro.in](https://driving.technologypro.in/) with all 10 drills, Free Drive, RHD/LHD switching, Watch Demo, Exam Mode, mobile touch controls, and headless WebGL E2E smoke tests.
+Live and publicly playable at [driving.vijaypagare.in](https://driving.vijaypagare.in/) with all 10 drills, Free Drive, RHD/LHD switching, Watch Demo, Exam Mode, mobile touch controls, and headless WebGL E2E smoke tests.

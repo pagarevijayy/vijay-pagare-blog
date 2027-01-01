@@ -33,7 +33,7 @@ Core style rules:
 - **AEO-friendly formatting:** Phrase major section headings as natural engineer questions when it fits, put a **direct 1–2 sentence answer right below the heading**, and use clean comparison tables, numbered steps, and concise recap quotes so search/answer engines can quote accurately.
 - **Bidirectional internal linking:** Cross-link series posts using `/blog/<slug>/`—and when a new part goes live, add a forward link from the earlier part(s) too.
 - **Always produce a Substack companion article as an AGY artifact (NOT in the repo):** Do **not** save duplicate Substack copies inside `notes/` or `content/`. For every published blog post, output a Substack-ready artifact in the AGY conversation panel (no TOML front matter, Substack-friendly title/subtitle, upload markers for each image in `static/images/`, canonical URL pointing to `https://www.vijaypagare.in/blog/<slug>/`, links to prior Substack posts when known, and a concise subscribe/discussion CTA) so it can be copied and pasted cleanly.
-- **Post-publish GSC checklist:** After pushing live to `main`, verify `https://www.vijaypagare.in/sitemap.xml` and `robots.txt` list the production domain (not `localhost:1313`) and new URL, then inspect & request indexing for the new URL in Google Search Console (via the browser subagent in AGY when logged in).
+- **Post-publish GSC checklist:** After pushing live to `main`, verify `https://www.vijaypagare.in/sitemap.xml` and `robots.txt` list the production domain (not `localhost:1313`) and new URL, then confirm the active Google Search Console account owns `vijaypagare.in` (switching accounts first if needed) before inspecting & requesting indexing for the new URL (via the browser subagent in AGY).
 
 ## Hugo & Repo Conventions
 

@@ -6,7 +6,7 @@ featured_image = "images/security/hero-bff-transparent-proxy.jpg"
 tags = ["engineering", "security", "architecture"]
 slug = "bff-infrastructure-session-cookies-migration"
 draft = false
-featured = false
+featured = true
 +++
 
 In [Part 1](/blog/web-and-mobile-security-foundations/), we covered the foundational mental model: the browser isn't a trusted vault, and a Backend-for-Frontend (BFF) lets you move OAuth tokens out of JavaScript behind an opaque `HttpOnly` session cookie.
@@ -152,15 +152,15 @@ Because session and token state lives in a shared store rather than local proces
 
 Still, a BFF is not free infrastructure. It needs capacity planning, health checks, rate limiting, observability, and circuit breakers.
 
-| Aspect          | Direct FE → APIs                | FE → BFF → APIs                        |
-| :-------------- | :------------------------------ | :------------------------------------- |
-| Latency         | One fewer hop                   | Extra hop per request                  |
-| Token exposure  | Accessible to browser JS        | Kept server-side                       |
-| Infrastructure  | Simpler                         | Additional service + session store     |
-| Scaling         | Distributed across services     | BFF tier must scale with total traffic |
-| CORS            | Often required                  | Can stay same-origin                   |
-| CSRF            | Lower cookie-related surface    | Must protect cookie-auth mutations     |
-| Failure blast   | Services fail independently     | BFF outage impacts all frontend calls  |
+| Aspect         | Direct FE → APIs             | FE → BFF → APIs                        |
+| :------------- | :--------------------------- | :------------------------------------- |
+| Latency        | One fewer hop                | Extra hop per request                  |
+| Token exposure | Accessible to browser JS     | Kept server-side                       |
+| Infrastructure | Simpler                      | Additional service + session store     |
+| Scaling        | Distributed across services  | BFF tier must scale with total traffic |
+| CORS           | Often required               | Can stay same-origin                   |
+| CSRF           | Lower cookie-related surface | Must protect cookie-auth mutations     |
+| Failure blast  | Services fail independently  | BFF outage impacts all frontend calls  |
 
 **BFF vs API Gateway:** If you already run an API gateway, check whether it can terminate sessions, manage OAuth tokens securely, and inject bearer tokens before spinning up a separate service. A gateway generally owns cross-cutting edge concerns (routing, TLS, rate limiting, WAF), while a BFF is tailored to a specific frontend's session and API needs.
 
@@ -204,11 +204,11 @@ Stand up the BFF with `/login` plus generic proxy routes (`/api/service-a/*`, `/
 
 *Tradeoff:* Eliminates browser-exposed tokens from day one, without rewriting 30 API integrations—at the cost of moving all traffic and changing the login contract upfront.
 
-| Strategy              | Login change upfront? | Browser token removed?    | API migration | Best fit                                 |
-| :-------------------- | :-------------------- | :------------------------ | :------------ | :--------------------------------------- |
-| A. Proxy-first        | No                    | At the final step         | Gradual       | Large apps needing zero-shock rollout    |
-| B. Temporary dual-auth| Yes                   | After all APIs migrate    | Gradual       | Teams stuck on rigid legacy endpoints    |
-| C. Generic cutover    | Yes                   | Day one                   | Gradual*      | Apps with strict token-isolation needs   |
+| Strategy               | Login change upfront? | Browser token removed? | API migration | Best fit                               |
+| :--------------------- | :-------------------- | :--------------------- | :------------ | :------------------------------------- |
+| A. Proxy-first         | No                    | At the final step      | Gradual       | Large apps needing zero-shock rollout  |
+| B. Temporary dual-auth | Yes                   | After all APIs migrate | Gradual       | Teams stuck on rigid legacy endpoints  |
+| C. Generic cutover     | Yes                   | Day one                | Gradual*      | Apps with strict token-isolation needs |
 
 *\*Contracts stay unchanged; only base URLs move upfront, and custom BFF shaping happens later if needed.*
 
@@ -252,12 +252,12 @@ A lot of production apps keep access tokens in browser memory. That isn't automa
 
 <img src="/images/security/token-storage-spectrum.jpg" alt="Token storage spectrum comparing localStorage, in-memory tokens, HttpOnly refresh cookies with in-memory access tokens, and a full BFF across reload behavior, JS readability, XSS risk, and infrastructure cost" style="border-radius: 10px; border: 1px solid var(--border-color); margin: 1.25rem 0;" />
 
-| Consideration          | `localStorage`          | In-memory token             | Refresh cookie + memory token | Full BFF                      |
-| :--------------------- | :---------------------- | :-------------------------- | :---------------------------- | :---------------------------- |
-| Survives page reload   | Yes                     | No (without silent refresh) | Yes (via `/auth/refresh`)     | Yes                           |
-| Readable by JS         | Yes                     | Yes                         | Access token only             | No                            |
-| Persistent XSS theft   | Until cleared/expired   | While tab is active         | Short window per refresh      | Reusable token theft blocked  |
-| Infrastructure cost    | Low                     | Low                         | Low–Medium                    | Higher                        |
+| Consideration        | `localStorage`        | In-memory token             | Refresh cookie + memory token | Full BFF                     |
+| :------------------- | :-------------------- | :-------------------------- | :---------------------------- | :--------------------------- |
+| Survives page reload | Yes                   | No (without silent refresh) | Yes (via `/auth/refresh`)     | Yes                          |
+| Readable by JS       | Yes                   | Yes                         | Access token only             | No                           |
+| Persistent XSS theft | Until cleared/expired | While tab is active         | Short window per refresh      | Reusable token theft blocked |
+| Infrastructure cost  | Low                   | Low                         | Low–Medium                    | Higher                       |
 
 A few nuances worth keeping sharp:
 

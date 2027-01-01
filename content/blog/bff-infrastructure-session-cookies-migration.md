@@ -9,8 +9,6 @@ draft = false
 featured = false
 +++
 
-> Note: Co-written with AI • Edited by Vijay
-
 In [Part 1](/blog/web-and-mobile-security-foundations/), we covered the foundational mental model: the browser isn't a trusted vault, and a Backend-for-Frontend (BFF) lets you move OAuth tokens out of JavaScript behind an opaque `HttpOnly` session cookie.
 
 That sounds clean on a whiteboard. Then the real architecture-review questions hit immediately:

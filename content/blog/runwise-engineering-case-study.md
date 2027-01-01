@@ -7,8 +7,6 @@ slug = "runwise-engineering-case-study"
 featured = true
 +++
 
-> Note: Co-written with AI • Edited by Vijay
-
 Most side projects stop at a nice UI. What actually makes a consumer app hard is everything that happens once someone locks their phone and steps outside: timers drift, GPS jumps across streets, audio cues cut off music, workouts fail to sync on patchy cellular data, and payment keys shouldn't be live before you're ready to charge.
 
 [RunWise](https://runwise.co.in) (`runwise-platform`, private repo) is an adaptive 5K/10K running coach built across four surfaces:

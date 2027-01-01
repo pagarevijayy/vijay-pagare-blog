@@ -1,7 +1,7 @@
 +++
 title = "Vijay Pagare"
 description = "Senior Software Engineer, M.Tech, BITS Pilani."
-featured_image = "images/vijay-pagare-connect.png"
+featured_image = "images/vijay-pagare-og.jpg"
 +++
 
 {{< callout emoji="👾" >}} कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। {{< /callout >}}

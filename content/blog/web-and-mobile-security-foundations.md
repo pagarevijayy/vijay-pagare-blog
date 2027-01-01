@@ -8,8 +8,6 @@ slug = "web-and-mobile-security-foundations"
 featured = true
 +++
 
-> Note: Co-written with AI • Edited by Vijay
-
 Most web and mobile security bugs don't happen because engineers ignore security. They happen because of a flawed mental model. When you stop treating the browser or mobile app as a trusted vault, the confusing parts—cookies, OAuth callbacks, CSRF tokens, CORS errors, Expo env variables—suddenly click into place.
 
 Whether I'm building with React, Next.js, a PWA, React Native, or Expo, I've noticed the same handful of questions come up during architecture reviews, PRs, and late-night debugging sessions. Almost every confusion eventually leads back to separating four things we casually lump together: **identity, session, credentials, and authorization**.

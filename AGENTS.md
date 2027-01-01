@@ -18,8 +18,7 @@ Core style rules:
 - **Short, scannable paragraphs:** Aim for 1–3 sentences per paragraph. Use crisp bullets and comparison tables where they clarify tradeoffs.
 - **Honest about tradeoffs:** Explicitly call out costs, limitations, edge cases, and *when not to use* a pattern—never present an architectural choice as universally mandatory.
 - **Consistent structure:**
-  - Opening note blockquote right after front matter: `> Note: Co-written with AI • Edited by Vijay` (for AI-assisted drafts) or `> Note: Handcrafted article`.
-  - Strong opening hook + framing paragraph + `### The Central Mental Model` (with a memorable blockquote rule/question).
+  - Open directly with a strong hook + framing paragraph + `### The Central Mental Model` (with a memorable blockquote rule/question)—no "Co-written with AI" or "Handcrafted article" opening disclaimer.
   - Numbered `### 1. ...`, `### 2. ...` major sections separated by `---`.
   - **Bold subheadings** inside sections instead of `####`.
   - Clean illustrative code snippets and ASCII diagrams inside fenced code blocks (Mermaid is not configured in `custom_head.html`).

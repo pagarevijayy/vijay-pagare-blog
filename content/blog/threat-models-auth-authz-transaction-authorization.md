@@ -9,8 +9,6 @@ draft = true
 featured = false
 +++
 
-> Note: Co-written with AI • Edited by Vijay
-
 Most security conversations stop at *where do we store the JWT?*
 
 You can move every token into a BFF, lock down cookies with `__Host-` and `SameSite=Lax`, enforce CSRF tokens, and still ship a system where a tampered account ID leaks someone else's balance—or a stolen session silently transfers money.

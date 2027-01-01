@@ -7,8 +7,6 @@ featured_image = "images/engineering.png"
 tags = ["dsa", "leetcode", "engineering"]
 +++
 
-> Note: Co-written with AI • Edited by Vijay
-
 In Data Structures and Algorithms (DSA), the choice between a `for` loop and a `while` loop isn't just about syntax—it’s about **intent**. While both can often achieve the same result, choosing the wrong one can lead to "logic friction," forcing you to use messy boolean flags and complex `if-else` trees.
 
 ## The Fundamental Distinction

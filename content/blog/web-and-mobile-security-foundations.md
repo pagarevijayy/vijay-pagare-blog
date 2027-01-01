@@ -340,12 +340,15 @@ Security is one of those topics where memorizing checklists only gets you so far
 
 Whenever you're wiring up login, debugging a CORS header, or reviewing a pull request that touches tokens, come back to that first question: *does this secret or token even need to be on the client?*
 
+**Continue the series:** In [Part 2: BFF Infrastructure in Practice](/blog/bff-infrastructure-session-cookies-migration/), we walk through putting a BFF in front of 30 APIs across multiple services—covering transparent proxying, scaling tradeoffs, private-network enforcement, and incremental migration strategies.
+
 Until then, stay safe and keep shipping. 🚀
 
 ---
 
 ### Further Reading
 
+* [Part 2: BFF Infrastructure in Practice](/blog/bff-infrastructure-session-cookies-migration/)
 * [IETF RFC 10017: OAuth 2.0 for Browser-Based Applications](https://www.rfc-editor.org/info/rfc10017)
 * [OWASP CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 * [MDN: Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie)

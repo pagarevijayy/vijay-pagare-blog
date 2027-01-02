@@ -17,7 +17,7 @@ career_start_month = 6
 headline_start = "Turning messy product & system problems"
 headline_muted = "into"
 headline_end = "fast, reliable, end-to-end software."
-lead_template = "Senior Fullstack Software Engineer (%s yrs) & M.Tech, BITS Pilani — shipping from APIs and databases to fast interfaces and applied AI."
+lead_template = "Senior Fullstack Software Engineer with %s years of production experience and an M.Tech in Software Engineering from BITS Pilani. I build reliable systems end-to-end — from APIs, data boundaries, and payments to browser internals, mobile clients, and applied AI."
 
 [availability]
 status = "Open"

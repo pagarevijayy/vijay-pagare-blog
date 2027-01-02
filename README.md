@@ -1,6 +1,6 @@
 # Vijay Pagare
 
-This is the source code for my personal website/blog built with [Hugo](https://gohugo.io) and the [Hugo Bear Blog theme](https://github.com/janraasch/hugo-bearblog). Hosted on [GitHub Pages](https://github.com/pagarevijayy/vijay-pagare-blog).
+This is the source code for my personal website/blog built with [Hugo](https://gohugo.io) and the [Hugo Bear Blog theme](https://github.com/janraasch/hugo-bearblog). Deployed on [Vercel](https://www.vijaypagare.in/).
 
 ## 🚀 Features
 
@@ -52,8 +52,19 @@ named HUGO_VERSION in your Vercel project settings.
 This value should exactly match the Hugo version you use locally.
 
 Example:
-HUGO_VERSION = 0.148.2
+HUGO_VERSION = 0.171.2
 ```
+
+## 🔄 Freshness & Drift Check
+
+Positioning, experience duration, impact metrics, and proof-linked capabilities live in `data/profile.toml`. Project metadata (`status`, `stage`, `last_synced`, `visibility`, `milestone`, `proof`) lives in `content/projects/*.md`.
+
+```bash
+hugo --gc --cleanDestinationDir --minify
+python3 scripts/check_drift.py --check-links
+```
+
+`.github/workflows/drift-check.yml` runs this on PRs/pushes and audits external URLs weekly.
 ## 📄 License
 
 This project is released under the MIT License.

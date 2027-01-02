@@ -64,5 +64,5 @@ This document outlines the standard process for writing, previewing, and deployi
 
 - For the Vercel build to succeed, you must set an environment variable named HUGO_VERSION in your Vercel project settings.  
 - This value should exactly match the Hugo version you use locally.
-- Example: HUGO_VERSION = 0.148.2
+- Example: HUGO_VERSION = 0.171.2
 ---

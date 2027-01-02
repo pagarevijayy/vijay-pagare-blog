@@ -67,7 +67,7 @@ ignoreErrors = ["error-disable-taxonomy"]
   # Site-wide notification banner
   [params.notification]
     enabled = false
-    message = "🎉 New! Try the [Weekly Task Tracker.](https://weekly.technologypro.in)"
+    message = "🎉 New! Try the [Weekly Task Tracker.](https://weekly-work-tracker.vercel.app)"
     type = "info" # info, warning, error, success
     auto_hide = true
     auto_hide_delay = 10000 # milliseconds

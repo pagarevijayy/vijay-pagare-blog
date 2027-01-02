@@ -17,7 +17,8 @@
         --code-color: #222;
         /* usage: code and callouts */
         --blockquote-color: #444;
-        --text-secondary: #555;
+        --text-secondary: #52606d;
+        --hero-muted-color: #52606d;
         --hover-color: #f3f4f6;
         /* toggle theme hover color */
         --callout-bg: #f4f4f4;
@@ -30,6 +31,12 @@
         --status-wip-bg: rgba(217, 119, 6, 0.1);
         --status-wip-text: #b45309;
         --status-wip-border: rgba(217, 119, 6, 0.28);
+        --status-shipped-bg: rgba(37, 99, 235, 0.08);
+        --status-shipped-text: #1d4ed8;
+        --status-shipped-border: rgba(37, 99, 235, 0.25);
+        --status-paused-bg: rgba(100, 116, 139, 0.1);
+        --status-paused-text: #475569;
+        --status-paused-border: rgba(100, 116, 139, 0.28);
 
         /*  Notification Banner Variables  */
         --notification-info-bg: #e7f3ff;
@@ -59,20 +66,27 @@
         --code-background-color: #000;
         --code-color: #eee;
         /* usage: code and callouts */
-        --blockquote-color: #ccc;
-        --text-secondary: #888;
-        --hover-color: #1f2937;
+        --blockquote-color: #d6e4ea;
+        --text-secondary: #a8c0ca;
+        --hero-muted-color: #a8c0ca;
+        --hover-color: rgba(255, 255, 255, 0.08);
         /* toggle theme hover color */
         --callout-bg: #0d3a4d;
-        --border-color: rgba(255, 255, 255, 0.13);
-        --border-strong: rgba(255, 255, 255, 0.3);
-        --card-bg: rgba(255, 255, 255, 0.025);
-        --status-active-bg: rgba(74, 222, 128, 0.12);
+        --border-color: rgba(255, 255, 255, 0.16);
+        --border-strong: rgba(255, 255, 255, 0.34);
+        --card-bg: rgba(255, 255, 255, 0.035);
+        --status-active-bg: rgba(74, 222, 128, 0.14);
         --status-active-text: #4ade80;
-        --status-active-border: rgba(74, 222, 128, 0.28);
-        --status-wip-bg: rgba(251, 191, 36, 0.12);
+        --status-active-border: rgba(74, 222, 128, 0.32);
+        --status-wip-bg: rgba(251, 191, 36, 0.14);
         --status-wip-text: #fbbf24;
-        --status-wip-border: rgba(251, 191, 36, 0.28);
+        --status-wip-border: rgba(251, 191, 36, 0.32);
+        --status-shipped-bg: rgba(96, 165, 250, 0.14);
+        --status-shipped-text: #93c5fd;
+        --status-shipped-border: rgba(96, 165, 250, 0.32);
+        --status-paused-bg: rgba(148, 163, 184, 0.14);
+        --status-paused-text: #cbd5e1;
+        --status-paused-border: rgba(148, 163, 184, 0.3);
 
         /*  Notification Banner Variables  */
         --notification-info-bg: #1a365d;
@@ -363,9 +377,159 @@
         letter-spacing: -0.01em;
     }
 
+    .hero-top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.5rem;
+    }
+
+    .availability-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.42rem;
+        font-family: monospace;
+        font-size: 0.72rem;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        border: 1px solid var(--status-active-border);
+        background-color: var(--status-active-bg);
+        color: var(--status-active-text);
+        text-decoration: none;
+    }
+
+    .availability-pill:hover {
+        text-decoration: none;
+        filter: brightness(1.06);
+    }
+
+    .status-dot {
+        display: inline-block;
+        width: 0.44rem;
+        height: 0.44rem;
+        border-radius: 999px;
+        background-color: var(--status-active-text);
+        flex-shrink: 0;
+    }
+
     .hero-muted {
+        color: var(--hero-muted-color);
+        font-weight: 400;
+    }
+
+    .metrics-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.75rem;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .metric-card {
+        padding: 0.85rem 0.9rem;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        background-color: var(--card-bg);
+    }
+
+    .metric-value {
+        font-size: 1.22rem;
+        font-weight: 700;
+        color: var(--heading-color);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+    }
+
+    .metric-label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text-color);
+        margin-top: 0.25rem;
+    }
+
+    .metric-context {
+        font-family: monospace;
+        font-size: 0.68rem;
         color: var(--text-secondary);
-        font-weight: normal;
+        margin-top: 0.18rem;
+    }
+
+    .now-list {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        background-color: var(--card-bg);
+        overflow: hidden;
+    }
+
+    .now-row {
+        display: grid;
+        grid-template-columns: 6.2rem 1fr auto;
+        align-items: baseline;
+        gap: 0.75rem;
+        padding: 0.68rem 0.95rem;
+        border-bottom: 1px solid var(--border-color);
+        font-size: 0.88rem;
+    }
+
+    .now-row:last-child {
+        border-bottom: none;
+    }
+
+    .now-row-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-family: monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+        color: var(--status-active-text);
+        white-space: nowrap;
+    }
+
+    .now-row-tag-writing {
+        color: var(--status-shipped-text);
+    }
+
+    .now-row-body a {
+        color: var(--heading-color);
+    }
+
+    .now-row-detail {
+        color: var(--text-secondary);
+        font-size: 0.83rem;
+    }
+
+    .capabilities-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+    }
+
+    .capability-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        background-color: var(--card-bg);
+    }
+
+    .capability-card h3 {
+        margin: 0 0 0.35rem;
+        font-size: 0.98rem;
+        color: var(--heading-color);
+    }
+
+    .capability-card p {
+        margin: 0 0 0.7rem;
+        font-size: 0.85rem;
+        color: var(--text-color);
+        line-height: 1.48;
     }
 
     .hero-lead {
@@ -504,6 +668,85 @@
         background-color: var(--status-wip-bg);
         color: var(--status-wip-text);
         border-color: var(--status-wip-border);
+    }
+
+    .status-shipped {
+        background-color: var(--status-shipped-bg);
+        color: var(--status-shipped-text);
+        border-color: var(--status-shipped-border);
+    }
+
+    .status-paused {
+        background-color: var(--status-paused-bg);
+        color: var(--status-paused-text);
+        border-color: var(--status-paused-border);
+    }
+
+    .project-stage {
+        letter-spacing: 0.04em;
+    }
+
+    .project-signal {
+        margin: 0 0 0.85rem;
+        padding: 0.45rem 0.6rem;
+        border-left: 2px solid var(--border-strong);
+        background-color: var(--hover-color);
+        border-radius: 0 4px 4px 0;
+        font-size: 0.78rem;
+        color: var(--text-color);
+        line-height: 1.42;
+    }
+
+    .project-footer-links {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .case-study-link {
+        font-family: monospace;
+        font-size: 0.74rem;
+        color: var(--text-secondary);
+    }
+
+    .case-study-link:hover {
+        color: var(--heading-color);
+    }
+
+    .snapshot-bar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+        padding: 0.85rem 1rem;
+        margin-top: 0.9rem;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        background-color: var(--card-bg);
+    }
+
+    .snapshot-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.18rem;
+    }
+
+    .snapshot-item-wide {
+        grid-column: span 3;
+        padding-top: 0.6rem;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .snapshot-label {
+        font-family: monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-secondary);
+    }
+
+    .snapshot-value {
+        font-size: 0.86rem;
+        color: var(--heading-color);
     }
 
     .project-card-title {
@@ -709,8 +952,26 @@
 
     @media (max-width: 680px) {
         .projects-grid,
-        .about-preview-card {
+        .about-preview-card,
+        .capabilities-grid {
             grid-template-columns: 1fr;
+        }
+
+        .metrics-strip {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .now-row {
+            grid-template-columns: 1fr;
+            gap: 0.2rem;
+        }
+
+        .snapshot-bar {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .snapshot-item-wide {
+            grid-column: span 2;
         }
 
         .writing-item {

@@ -2,10 +2,14 @@
 title = "AI Content Harness"
 description = "Local-first multimodal CV & NLP pipeline turning source videos into 9:16 social reels."
 status = "Shipped"
+stage = "OSS / Research"
 category = "AI System"
 year = "2026"
+last_synced = "2027-01-02"
+visibility = "public"
 featured = true
 weight = 1
+proof = "0.595 multimodal keyword overlap vs. 0.048 transcript-only; 0.632 OCR F1 on ICDAR 2015."
 tech = ["Python", "PyTorch", "Whisper", "SmolVLM", "Ollama", "OpenCV", "FFmpeg", "Tesseract OCR"]
 live_url = "/dissertation"
 github_url = "https://github.com/pagarevijayy/ai-content-harness"

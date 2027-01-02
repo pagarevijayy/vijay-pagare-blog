@@ -1,13 +1,28 @@
 {{ define "main" }}
+{{- $p := hugo.Data.profile -}}
+{{- $years := partial "years-exp.html" . -}}
+{{- $reviewedStr := "" -}}
+{{- with $p.last_reviewed -}}
+  {{- $reviewedStr = (time.AsTime .).Format "Jan 2006" -}}
+{{- end -}}
+
 <section class="hero">
-  <p class="eyebrow">VIJAY PAGARE / PRODUCT &amp; AI ENGINEER</p>
+  <div class="hero-top-row">
+    <p class="eyebrow" style="margin: 0;">{{ $p.eyebrow }}</p>
+    {{ with $p.availability }}
+    <a class="availability-pill" href="{{ .cta_url | relURL }}" title="{{ .label }}">
+      <span class="status-dot"></span>
+      <span>{{ .status }}{{ with $reviewedStr }} · {{ . }}{{ end }}</span>
+    </a>
+    {{ end }}
+  </div>
   <h1>
-    Engineering fast, reliable software
-    <span class="hero-muted">at the intersection of</span>
-    product systems, web performance, and applied AI.
+    {{ $p.hero.headline_start }}
+    <span class="hero-muted">{{ $p.hero.headline_muted }}</span>
+    {{ $p.hero.headline_end }}
   </h1>
   <p class="hero-lead">
-    Senior Software Engineer with 7.5+ years of production experience and an M.Tech in Software Engineering from BITS Pilani. I enjoy turning complex ideas into simple, reliable, high-speed software.
+    {{ printf $p.hero.lead_template $years }}
   </p>
   <div class="cta-row">
     <a class="btn btn-primary" href="{{ "/projects/" | relURL }}">View projects →</a>
@@ -16,15 +31,66 @@
   </div>
 </section>
 
-{{ $featuredProjects := where (where .Site.RegularPages "Section" "projects") "Params.featured" true }}
+{{ with $p.metrics }}
+<section class="metrics-strip" aria-label="Selected production impact">
+  {{ range . }}
+  <div class="metric-card">
+    <div class="metric-value">{{ .value }}</div>
+    <div class="metric-label">{{ .label }}</div>
+    {{ with .context }}<div class="metric-context">{{ . }}</div>{{ end }}
+  </div>
+  {{ end }}
+</section>
+{{ end }}
+
+{{- $allProjects := where .Site.RegularPages "Section" "projects" -}}
+{{- $activeProjects := where $allProjects "Params.status" "in" (slice "Active" "In Progress") -}}
+{{- $latestPosts := (where .Site.RegularPages "Section" "blog").ByDate.Reverse -}}
+{{ if or $activeProjects $latestPosts }}
+<section class="section-block now-section">
+  <div class="section-header" style="margin-bottom: 0.75rem;">
+    <div>
+      <p class="eyebrow">RIGHT NOW</p>
+      <h2>Currently Building &amp; Writing</h2>
+    </div>
+    {{ with $reviewedStr }}<span class="section-link">Reviewed {{ . }}</span>{{ end }}
+  </div>
+  <div class="now-list">
+    {{ range $activeProjects.ByWeight }}
+    <div class="now-row">
+      <div class="now-row-tag"><span class="status-dot"></span> BUILDING</div>
+      <div class="now-row-body">
+        <a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a>
+        {{ with .Params.stage }}<span class="text-secondary"> · {{ . }}</span>{{ end }}
+        {{ with .Params.milestone }}<span class="now-row-detail"> — {{ . }}</span>{{ end }}
+      </div>
+      {{ with .Params.last_synced }}
+      <span class="writing-date">{{ (time.AsTime .).Format "02 Jan" }}</span>
+      {{ end }}
+    </div>
+    {{ end }}
+    {{ range first 1 $latestPosts }}
+    <div class="now-row">
+      <div class="now-row-tag now-row-tag-writing">WRITING</div>
+      <div class="now-row-body">
+        <a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a>
+      </div>
+      <span class="writing-date">{{ .Date.Format "02 Jan" }}</span>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ $featuredProjects := where $allProjects "Params.featured" true }}
 {{ if $featuredProjects }}
 <section class="section-block">
   <div class="section-header">
     <div>
       <p class="eyebrow">SELECTED WORK</p>
-      <h2>Projects &amp; Experiments</h2>
+      <h2>Projects &amp; Case Studies</h2>
     </div>
-    <a class="section-link" href="{{ "/projects/" | relURL }}">All projects →</a>
+    <a class="section-link" href="{{ "/projects/" | relURL }}">All {{ len $allProjects }} projects →</a>
   </div>
   <div class="projects-grid">
     {{ range first 4 $featuredProjects.ByWeight }}
@@ -34,33 +100,26 @@
 </section>
 {{ end }}
 
+{{ with $p.capabilities }}
 <section class="section-block">
-  <div class="about-preview-card">
+  <div class="section-header">
     <div>
-      <p class="eyebrow">ABOUT</p>
-      <h3>Engineering depth + product speed</h3>
-      <p>
-        Over 7.5+ years across healthcare, analytics, and fintech teams (Publicis Sapient / Medtronic, Propellor.ai, Eragap Ventures, FlexiLoans), I've scaled platforms to <strong>2.5M+ monthly users</strong> (60M+ annual page views), cut FCP from <strong>4s → &lt;1s</strong> (TBT &lt;50ms), and reduced search infrastructure costs by <strong>~65%</strong>.
-      </p>
-      <a class="section-link" href="{{ "/work/" | relURL }}">More about my work →</a>
+      <p class="eyebrow">PROOF OF WORK</p>
+      <h2>Capabilities Backed by Artifacts</h2>
     </div>
-    <div>
-      <p class="eyebrow">CORE FOCUS</p>
-      <div class="pill-row" style="margin-bottom: 0;">
-        <span class="pill">TypeScript</span>
-        <span class="pill">React / Next.js</span>
-        <span class="pill">Web Performance</span>
-        <span class="pill">WCAG Accessibility</span>
-        <span class="pill">API Contracts &amp; Caching</span>
-        <span class="pill">Three.js / WebGL</span>
-        <span class="pill">Python / PyTorch</span>
-        <span class="pill">Local-First AI</span>
-        <span class="pill">Jest / Playwright</span>
-        <span class="pill">Swift / Media Pipelines</span>
-      </div>
+    <a class="section-link" href="{{ "/work/" | relURL }}">Full experience →</a>
+  </div>
+  <div class="capabilities-grid">
+    {{ range . }}
+    <div class="capability-card">
+      <h3>{{ .area }}</h3>
+      <p>{{ .summary }}</p>
+      <a class="section-link" href="{{ .proof_url | relURL }}">{{ .proof_label }}</a>
     </div>
+    {{ end }}
   </div>
 </section>
+{{ end }}
 
 {{ $featuredPosts := where (where .Site.RegularPages "Section" "blog") "Params.featured" true }}
 {{ $posts := cond (gt (len $featuredPosts) 0) $featuredPosts (where .Site.RegularPages "Section" "blog") }}
@@ -74,7 +133,7 @@
     <a class="section-link" href="{{ "/blog/" | relURL }}">All writing →</a>
   </div>
   <ul class="writing-list">
-    {{ range first 4 $posts }}
+    {{ range first 5 ($posts.ByDate.Reverse) }}
     <li class="writing-item">
       <a href="{{ .RelPermalink }}">{{ .Title }}</a>
       <span class="writing-date">{{ .Date.Format "02 Jan 2006" }}</span>

@@ -2,8 +2,11 @@
 title = "Ezcreatives"
 description = "Browser-based social media creative automation tool built with Next.js, React, and Tailwind CSS."
 status = "Shipped"
+stage = "Archived live"
 category = "Web App"
 year = "2022"
+last_synced = "2027-01-02"
+visibility = "public"
 featured = false
 weight = 7
 tech = ["Next.js", "React", "Tailwind CSS", "Frontend"]
@@ -35,4 +38,4 @@ Built as a Next.js + Tailwind CSS application where users configure copy and sty
 
 ## Current Status
 
-Live at `ezcreatives.technologypro.in` and open source on GitHub (`ezcreatives-app`).
+Live at [app-ezcreatives.vercel.app](https://app-ezcreatives.vercel.app/) and open source on GitHub (`ezcreatives-app`).

@@ -1,11 +1,15 @@
 {{ define "main" }}
+{{- $activeCount := len (where .Pages "Params.status" "in" (slice "Active" "In Progress")) -}}
+{{- $shippedCount := len (where .Pages "Params.status" "Shipped") -}}
 <section class="page-header-block">
   <p class="eyebrow">VIJAY PAGARE / PROJECTS</p>
   <h1>{{ .Title }}</h1>
   {{ with .Params.description }}
   <p class="page-lead">{{ . }}</p>
   {{ end }}
-  <div class="meta-line">{{ len .Pages }} featured builds · Problem framing, architecture &amp; tradeoffs</div>
+  <div class="meta-line">
+    {{ len .Pages }} builds · {{ $activeCount }} active · {{ $shippedCount }} shipped · problem framing, architecture &amp; proof
+  </div>
 </section>
 
 <section class="section-block">

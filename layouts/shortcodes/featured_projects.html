@@ -1,0 +1,11 @@
+{{- $featured := where (where site.RegularPages "Section" "projects") "Params.featured" true -}}
+<ul>
+  {{- range $featured.ByWeight }}
+  {{- $stage := .Params.stage -}}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- with .Params.status }} <span class="text-secondary">[{{ . }}{{ with $stage }} · {{ . }}{{ end }}]</span>{{ end }}
+    — {{ .Params.description }}
+  </li>
+  {{- end }}
+</ul>

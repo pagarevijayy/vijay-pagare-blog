@@ -1,0 +1,8 @@
+{{- $p := hugo.Data.profile -}}
+{{- $months := add (mul (sub now.Year $p.career_start_year) 12) (sub (int now.Month) $p.career_start_month) -}}
+{{- if lt $months 0 -}}{{- $months = 0 -}}{{- end -}}
+{{- $halfYears := div $months 6 -}}
+{{- $whole := div $halfYears 2 -}}
+{{- $half := mod $halfYears 2 -}}
+{{- $out := cond (eq $half 1) (printf "%d.5+" $whole) (printf "%d+" $whole) -}}
+{{- return $out -}}

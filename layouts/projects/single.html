@@ -1,20 +1,75 @@
 {{ define "main" }}
+{{- $status := .Params.status | default "Active" -}}
+{{- $statusKey := lower $status -}}
+{{- $statusClass := "" -}}
+{{- if eq $statusKey "active" -}}
+  {{- $statusClass = "status-active" -}}
+{{- else if eq $statusKey "in progress" -}}
+  {{- $statusClass = "status-in-progress" -}}
+{{- else if eq $statusKey "shipped" -}}
+  {{- $statusClass = "status-shipped" -}}
+{{- else if or (eq $statusKey "paused") (eq $statusKey "archived") -}}
+  {{- $statusClass = "status-paused" -}}
+{{- end -}}
+{{- $syncedLabel := "" -}}
+{{- with .Params.last_synced -}}
+  {{- $syncedLabel = (time.AsTime .).Format "02 Jan 2006" -}}
+{{- else -}}
+  {{- if not .Lastmod.IsZero -}}
+    {{- $syncedLabel = .Lastmod.Format "02 Jan 2006" -}}
+  {{- end -}}
+{{- end -}}
+
 <section class="page-header-block">
   <div style="margin-bottom: 0.75rem;">
     <a href="{{ "/projects/" | relURL }}" class="section-link">← Projects</a>
   </div>
-  <div class="meta-line">
-    {{ with .Params.category }}{{ upper . }} · {{ end }}{{ .Params.status | default "Active" }}{{ with .Params.year }} · {{ . }}{{ end }}
+  <div class="project-badges" style="margin-bottom: 0.6rem;">
+    <span class="status-badge {{ $statusClass }}">{{ $status }}</span>
+    {{ with .Params.stage }}<span class="meta-line" style="margin: 0;">{{ upper . }}</span>{{ end }}
+    {{ with .Params.category }}<span class="meta-line" style="margin: 0;">· {{ upper . }}</span>{{ end }}
+    {{ with .Params.year }}<span class="meta-line" style="margin: 0;">· {{ . }}</span>{{ end }}
   </div>
   <h1>{{ .Title }}</h1>
   {{ with .Params.description }}
   <p class="page-lead">{{ . }}</p>
   {{ end }}
 
-  {{ if or .Params.live_url .Params.github_url }}
-  <div class="cta-row">
+  <div class="snapshot-bar">
+    {{ with $syncedLabel }}
+    <div class="snapshot-item">
+      <span class="snapshot-label">Last verified</span>
+      <span class="snapshot-value">{{ . }}</span>
+    </div>
+    {{ end }}
+    {{ with .Params.visibility }}
+    <div class="snapshot-item">
+      <span class="snapshot-label">Source</span>
+      <span class="snapshot-value">{{ title . }} repo</span>
+    </div>
+    {{ end }}
+    {{ with .Params.milestone }}
+    <div class="snapshot-item snapshot-item-wide">
+      <span class="snapshot-label">Current focus</span>
+      <span class="snapshot-value">{{ . }}</span>
+    </div>
+    {{ else }}
+      {{ with .Params.proof }}
+      <div class="snapshot-item snapshot-item-wide">
+        <span class="snapshot-label">Key proof</span>
+        <span class="snapshot-value">{{ . }}</span>
+      </div>
+      {{ end }}
+    {{ end }}
+  </div>
+
+  {{ if or .Params.live_url .Params.github_url .Params.case_study }}
+  <div class="cta-row" style="margin-top: 1rem;">
     {{ with .Params.live_url }}
     <a class="btn btn-primary" href="{{ . }}" {{ if hasPrefix . "http" }}target="_blank" rel="noopener noreferrer"{{ end }}>Live site ↗</a>
+    {{ end }}
+    {{ with .Params.case_study }}
+    <a class="btn btn-secondary" href="{{ . | relURL }}">Read case study →</a>
     {{ end }}
     {{ with .Params.github_url }}
     <a class="btn btn-secondary" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>

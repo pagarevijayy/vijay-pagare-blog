@@ -1,9 +1,24 @@
 {{- $status := .Params.status | default "Active" -}}
+{{- $statusKey := lower $status -}}
 {{- $statusClass := "" -}}
-{{- if eq (lower $status) "active" -}}
+{{- if eq $statusKey "active" -}}
   {{- $statusClass = "status-active" -}}
-{{- else if eq (lower $status) "in progress" -}}
+{{- else if eq $statusKey "in progress" -}}
   {{- $statusClass = "status-in-progress" -}}
+{{- else if eq $statusKey "shipped" -}}
+  {{- $statusClass = "status-shipped" -}}
+{{- else if or (eq $statusKey "paused") (eq $statusKey "archived") -}}
+  {{- $statusClass = "status-paused" -}}
+{{- end -}}
+
+{{- $updatedStr := "" -}}
+{{- with .Params.last_synced -}}
+  {{- $t := time.AsTime . -}}
+  {{- $updatedStr = $t.Format "Jan 2006" -}}
+{{- else -}}
+  {{- if not .Lastmod.IsZero -}}
+    {{- $updatedStr = .Lastmod.Format "Jan 2006" -}}
+  {{- end -}}
 {{- end -}}
 
 <article class="project-card">
@@ -11,9 +26,9 @@
     <div class="project-meta-top">
       <div class="project-badges">
         <span class="status-badge {{ $statusClass }}">{{ $status }}</span>
-        {{ with .Params.category }}<span>{{ upper . }}</span>{{ end }}
+        {{ with .Params.stage }}<span class="project-stage">{{ upper . }}</span>{{ else }}{{ with .Params.category }}<span>{{ upper . }}</span>{{ end }}{{ end }}
       </div>
-      {{ with .Params.year }}<span>{{ . }}</span>{{ end }}
+      {{ with $updatedStr }}<span>{{ . }}</span>{{ else }}{{ with .Params.year }}<span>{{ . }}</span>{{ end }}{{ end }}
     </div>
 
     <h3 class="project-card-title">
@@ -21,6 +36,12 @@
     </h3>
     {{ with .Params.description }}
     <p class="project-card-desc">{{ . }}</p>
+    {{ end }}
+
+    {{ if and (or (eq $statusKey "active") (eq $statusKey "in progress")) .Params.milestone }}
+    <p class="project-signal"><strong>Next:</strong> {{ .Params.milestone }}</p>
+    {{ else if .Params.proof }}
+    <p class="project-signal"><strong>Proof:</strong> {{ .Params.proof }}</p>
     {{ end }}
 
     {{ with .Params.tech }}
@@ -37,8 +58,13 @@
 
   <div class="project-card-footer">
     <a href="{{ .RelPermalink }}">View project →</a>
-    {{ with .Params.live_url }}
-    <a class="live-link" href="{{ . }}" {{ if hasPrefix . "http" }}target="_blank" rel="noopener noreferrer"{{ end }}>Live site ↗</a>
-    {{ end }}
+    <div class="project-footer-links">
+      {{ with .Params.case_study }}
+      <a class="case-study-link" href="{{ . }}">Case study</a>
+      {{ end }}
+      {{ with .Params.live_url }}
+      <a class="live-link" href="{{ . }}" {{ if hasPrefix . "http" }}target="_blank" rel="noopener noreferrer"{{ end }}>Live ↗</a>
+      {{ end }}
+    </div>
   </div>
 </article>

@@ -2,10 +2,16 @@
 title = "RunWise"
 description = "Cross-platform 5K/10K adaptive running coach sharing one pure TypeScript engine across a mobile-first web PWA, Expo mobile app, and SwiftUI watchOS companion."
 status = "Active"
+stage = "Private beta"
 category = "Product"
 year = "2026"
+last_synced = "2027-01-02"
+visibility = "private"
 featured = true
 weight = 2
+case_study = "/blog/runwise-engineering-case-study/"
+milestone = "Physical Apple Watch field testing, outdoor locked-screen runs & live Razorpay activation"
+proof = "One pure TS engine shared across web PWA, Expo mobile & SwiftUI watchOS."
 tech = ["TypeScript", "Expo / React Native", "React + Vite", "SwiftUI watchOS", "HealthKit", "Supabase", "PostgreSQL RLS", "Razorpay UPI", "PostHog"]
 live_url = "https://runwise.co.in"
 +++

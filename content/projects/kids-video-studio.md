@@ -2,10 +2,14 @@
 title = "Kids Video Studio"
 description = "Code-driven Swift CoreGraphics 30fps renderer and Python TTS/audio pipeline for 16:9 and 9:16 videos."
 status = "Shipped"
+stage = "OSS"
 category = "Media Pipeline"
 year = "2026"
+last_synced = "2027-01-02"
+visibility = "public"
 featured = true
 weight = 4
+proof = "Deterministic 16:9 & 9:16 30fps Swift CoreGraphics renders from one episode.json spec."
 tech = ["Swift", "CoreGraphics", "Python", "TTS", "Audio Synthesis", "CLI"]
 github_url = "https://github.com/pagarevijayy/kids-video-studio"
 +++
@@ -39,4 +43,4 @@ A single orchestrator CLI (`studio/build_episode.py`) reads an `episode.json` ma
 
 ## Current Status
 
-Active and open source on GitHub with working flashcard and karaoke nursery-rhyme episodes (`001_abc_yummy_fruits`, `002_twinkle_star_poem`).
+Shipped and open source on GitHub with working flashcard and karaoke nursery-rhyme episodes (`001_abc_yummy_fruits`, `002_twinkle_star_poem`).

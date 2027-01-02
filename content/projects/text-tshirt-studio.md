@@ -2,8 +2,11 @@
 title = "Text T-Shirt Studio"
 description = "Interactive text-based T-shirt design studio built with TypeScript, React, and Vite."
 status = "Shipped"
+stage = "OSS"
 category = "Web App"
 year = "2025"
+last_synced = "2027-01-02"
+visibility = "public"
 featured = false
 weight = 8
 tech = ["TypeScript", "React", "Vite", "UI Engineering"]

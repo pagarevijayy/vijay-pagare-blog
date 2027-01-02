@@ -2,10 +2,15 @@
 title = "Practice Parking 3D"
 description = "3D browser driving & parking simulator with 10 drills + Free Drive, RHD/LHD modes, 5 live WebGL camera viewports, and Exam Mode."
 status = "Active"
+stage = "Production"
 category = "3D Web App"
 year = "2026"
+last_synced = "2027-01-02"
+visibility = "public"
 featured = true
 weight = 3
+milestone = "Ongoing polish across 10 drills, RHD/LHD modes, Exam Mode & headless WebGL E2E checks"
+proof = "5 live WebGL camera viewports inside one WebGL context at 60 fps."
 tech = ["TypeScript", "React", "Three.js", "React Three Fiber", "Zustand", "Tailwind CSS", "Puppeteer"]
 live_url = "https://driving.vijaypagare.in/"
 github_url = "https://github.com/pagarevijayy/driving-simulator"

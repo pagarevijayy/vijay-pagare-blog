@@ -2,10 +2,14 @@
 title = "Plagiarism API & Rate Limiter"
 description = "Python plagiarism detection API with Flask, Kong Gateway, token/leaky-bucket rate limiters, and ML classifier."
 status = "Shipped"
+stage = "OSS"
 category = "Backend & ML"
 year = "2025"
+last_synced = "2027-01-02"
+visibility = "public"
 featured = false
 weight = 6
+proof = "Token-bucket & leaky-bucket rate limiters behind Kong Gateway with logistic regression classifier."
 tech = ["Python", "Flask", "Kong Gateway", "scikit-learn", "Streamlit", "Rate Limiting"]
 github_url = "https://github.com/pagarevijayy/plagiarism-api-rate-limiter"
 +++

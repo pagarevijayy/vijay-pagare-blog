@@ -1,0 +1,55 @@
+name: Portfolio Drift Check
+
+on:
+  pull_request:
+    paths:
+      - "content/**"
+      - "data/**"
+      - "layouts/**"
+      - "hugo.toml"
+      - "vercel.json"
+      - "scripts/check_drift.py"
+      - ".github/workflows/drift-check.yml"
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "data/**"
+      - "layouts/**"
+      - "hugo.toml"
+      - "vercel.json"
+      - "scripts/check_drift.py"
+  schedule:
+    # Weekly Monday 03:00 UTC check for dead live_urls and stale Active projects
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+jobs:
+  drift-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (with theme submodule)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.171.2"
+          extended: true
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build production site
+        run: hugo --gc --cleanDestinationDir --minify
+
+      - name: Run metadata and internal link checks
+        run: python3 scripts/check_drift.py --check-links
+
+      - name: Check external project URLs (scheduled/manual only)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/check_drift.py --check-urls

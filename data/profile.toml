@@ -1,0 +1,88 @@
+# Single source of truth for Vijay Pagare's positioning, impact metrics,
+# proof-linked capabilities, and current availability.
+# Update this file during monthly reviews or major career/project milestones.
+
+name = "Vijay Pagare"
+eyebrow = "VIJAY PAGARE / PRODUCT & AI ENGINEER"
+role_summary = "Senior Software Engineer"
+education_short = "M.Tech, BITS Pilani (CGPA 8.9)"
+email = "vijay@vijaypagare.in"
+last_reviewed = "2027-01-02"
+
+# Career start used by templates to compute years of experience dynamically (rounded down to nearest 0.5)
+career_start_year = 2019
+career_start_month = 6
+
+[hero]
+headline_start = "Engineering fast, reliable software"
+headline_muted = "at the intersection of"
+headline_end = "product systems, web performance, and applied AI."
+lead_template = "Senior Software Engineer with %s years of production experience and an M.Tech in Software Engineering from BITS Pilani. I turn complex systems into simple, reliable, high-speed software."
+
+[availability]
+status = "Open"
+label = "Open to Staff / Senior Engineer (Frontend, Fullstack, Product Systems), Applied AI roles & select consulting"
+cta_text = "Collaborate"
+cta_url = "/collaborate/"
+
+[about]
+headline = "Engineering depth + product speed"
+summary = "Across healthcare, analytics, and fintech teams (Publicis Sapient / Medtronic, Propellor.ai, Eragap Ventures, FlexiLoans), I've scaled platforms to **2.5M+ monthly users** (60M+ annual page views), cut FCP from **4s → <1s** (TBT <50ms), and reduced search infrastructure costs by **~65%**."
+
+[[metrics]]
+value = "2.5M+"
+label = "Monthly users scaled"
+context = "60M+ annual page views"
+
+[[metrics]]
+value = "4s → <1s"
+label = "Production FCP"
+context = "TBT <50ms · 90+ Lighthouse"
+
+[[metrics]]
+value = "~65%"
+label = "Search cost cut"
+context = "Coveo → JSON React layer"
+
+[[metrics]]
+value = "~90%"
+label = "Bug drop in 1Q"
+context = "<5% bug-to-feature ratio"
+
+# Proof-linked capabilities: every core claim points to a concrete artifact,
+# case study, or measurable outcome so visitors can evaluate depth in seconds.
+[[capabilities]]
+area = "Web Performance & Browser Internals"
+summary = "Critical rendering path, Core Web Vitals, lazy loading, and origin thundering-herd prevention."
+proof_label = "Critical Rendering Path →"
+proof_url = "/blog/critical-rendering-path-foundations/"
+
+[[capabilities]]
+area = "Security, Auth & BFF Architecture"
+summary = "HttpOnly sessions, OAuth/BFF transparent proxying, CSRF/CORS boundaries, and incremental migrations."
+proof_label = "BFF Infrastructure in Practice →"
+proof_url = "/blog/bff-infrastructure-session-cookies-migration/"
+
+[[capabilities]]
+area = "Cross-Platform Product Systems"
+summary = "Shared TypeScript domain engines across web PWA, Expo mobile, watchOS, and offline-first sync."
+proof_label = "RunWise Case Study →"
+proof_url = "/blog/runwise-engineering-case-study/"
+
+[[capabilities]]
+area = "Applied AI & Media Pipelines"
+summary = "Local-first multimodal CV/NLP fusion (Whisper, VLMs, Ollama) and deterministic Swift/Python renderers."
+proof_label = "AI Content Harness →"
+proof_url = "/projects/ai-content-harness/"
+
+[[capabilities]]
+area = "Interactive 3D & Graphics"
+summary = "Real-time Three.js / React Three Fiber simulations with multi-viewport WebGL pipelines and E2E checks."
+proof_label = "Practice Parking 3D →"
+proof_url = "/projects/driving-simulator/"
+
+[[capabilities]]
+area = "API Systems, Quality & Testing"
+summary = "Rate limiting, contract reconciliation, PostgreSQL RLS, 90% Jest/RTL coverage, and Playwright E2E."
+proof_label = "Plagiarism API & Rate Limiter →"
+proof_url = "/projects/plagiarism-api-rate-limiter/"

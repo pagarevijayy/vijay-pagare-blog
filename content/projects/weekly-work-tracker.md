@@ -2,10 +2,14 @@
 title = "Weekly Work Tracker"
 description = "Privacy-first weekly task tracker with browser persistence, P2P cross-device sync, and Playwright E2E tests."
 status = "Shipped"
+stage = "Production"
 category = "Tool"
 year = "2025"
+last_synced = "2027-01-02"
+visibility = "public"
 featured = false
 weight = 5
+proof = "Zero-auth local-first state with P2P sync and Playwright E2E coverage."
 tech = ["JavaScript", "Node.js", "P2P Sync", "LocalStorage", "Playwright"]
 live_url = "https://weekly-work-tracker.vercel.app"
 github_url = "https://github.com/pagarevijayy/weekly-work-tracker"
@@ -35,4 +39,4 @@ The frontend runs locally against on-device state with a weekly cadence and diff
 
 ## Current Status
 
-Live at `weekly.technologypro.in` and open source on GitHub.
+Live at [weekly-work-tracker.vercel.app](https://weekly-work-tracker.vercel.app) and open source on GitHub.

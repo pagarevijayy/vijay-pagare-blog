@@ -42,3 +42,14 @@ Core style rules:
 - **Content backlog:** Track upcoming blog ideas, draft paths, and published dates in `notes/content-list.md`.
 - **Commit drafts with `draft = true`:** Always commit work-in-progress draft articles (and their images) with `draft = true` so drafts stay synced across devices without publishing to production.
 - **Verification:** Run `hugo --gc --cleanDestinationDir --minify` (and `hugo -D --cleanDestinationDir --destination /tmp/hugo-draft-check` when checking drafts) so `public/` always reflects production URLs (`https://www.vijaypagare.in/`), never `localhost:1313`. Do not touch `themes/hugo-bearblog/`.
+
+## Site Freshness & Positioning Sync Workflow
+
+Keep positioning, project progress, and proof honest without manual duplication:
+
+- **Single source of truth (`data/profile.toml`):** Store hero copy, `career_start_year`/`career_start_month` (years of experience are computed dynamically by `layouts/partials/years-exp.html`), availability, verified impact metrics, and proof-linked `[[capabilities]]` here — never hardcode copies in `layouts/index.html` or `content/work.md`.
+- **Structured project records (`content/projects/*.md`):** Every project requires `status` (`Active` | `In Progress` | `Shipped` | `Paused` | `Archived`), `stage`, `last_synced` (`YYYY-MM-DD`), `visibility` (`public` | `private`), and `proof` (plus `milestone` when `Active`/`In Progress`, and `case_study` or `live_url` when `private`).
+- **Derived views:** Homepage (`layouts/index.html`) and `content/work.md` shortcodes (`years_exp`, `latest_writing`, `featured_projects`, `profile_reviewed`) automatically pull active projects, latest writing, and positioning metadata at build time.
+- **Milestone sync trigger (per project repo):** When a project ships a major milestone, changes live URL, hits a new benchmark, or pauses, inspect that repo's `git log`, README, and manifest and open a small `chore/sync-project-metadata` PR updating `content/projects/<slug>.md` (and proposing any new capability/metric for `data/profile.toml`). Avoid blindly auto-committing raw changelogs to `main`.
+- **Automated drift guard:** Run `python3 scripts/check_drift.py --check-links` after building locally (and `--check-urls` when auditing external links). `.github/workflows/drift-check.yml` enforces this on PRs and weekly on schedule.
+- **Monthly 15-minute review:** Once a month, review `data/profile.toml` (`last_reviewed`), top 4 `featured` projects, and any `Active` project flagged stale (>60 days since `last_synced`).

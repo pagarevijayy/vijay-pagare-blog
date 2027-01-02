@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo B — Layout Thrashing vs Batched Reads/Writes</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131822;
+      --border: #232b3b;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --red: #ff5f56;
+      --green: #2ee56e;
+      --blue: #58a6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 32px 48px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+    .actions { display: flex; gap: 12px; align-items: center; }
+    button {
+      border: 1px solid var(--border);
+      background: #1a2231;
+      color: var(--text);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 80ms ease, filter 120ms ease;
+    }
+    button:active { transform: scale(0.98); }
+    button.thrash { background: rgba(255, 95, 86, 0.16); border-color: rgba(255, 95, 86, 0.6); color: #ff7b72; }
+    button.batch  { background: rgba(46, 229, 110, 0.16); border-color: rgba(46, 229, 110, 0.6); color: #56f08d; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+    .metric .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .metric .val {
+      margin-top: 6px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 32px;
+      font-weight: 800;
+    }
+    .val.red { color: var(--red); }
+    .val.green { color: var(--green); }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    pre {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+    .code-title { font-size: 12px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.05em; }
+    .bad-title { color: #ff7b72; }
+    .good-title { color: #56f08d; }
+
+    .list-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      max-height: 360px;
+      overflow: hidden;
+    }
+    .row { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+    .item {
+      height: 5px;
+      width: 140px;
+      background: linear-gradient(90deg, #2f81f7, #58a6ff);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>Layout Thrashing (Forced Reflow)</h1>
+      <div class="sub">250 DOM bars — identical visual update, wildly different DevTools trace.</div>
+    </div>
+    <div class="actions">
+      <button class="thrash" id="btnThrash">Run Thrashing</button>
+      <button class="batch" id="btnBatch">Run Batched</button>
+      <button id="btnReset">Reset</button>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="label">Last Run Duration (JS + Sync Layout)</div>
+      <div class="val" id="lastMs">—</div>
+    </div>
+    <div class="metric">
+      <div class="label">Mode</div>
+      <div class="val" id="modeLabel" style="font-size: 24px; padding-top: 8px;">Ready</div>
+    </div>
+    <div class="metric">
+      <div class="label">Forced Layouts Per Click</div>
+      <div class="val" id="forcedCount">—</div>
+    </div>
+  </div>
+
+  <div class="split">
+    <div>
+      <div class="code-title bad-title">BAD — Alternating Write & Read (Thrashing)</div>
+      <pre>for (const el of items) {
+  const w = el.offsetWidth;         // READ → forces Layout!
+  el.style.width = (w + 12) + 'px'; // WRITE → invalidates Layout
+}</pre>
+    </div>
+    <div>
+      <div class="code-title good-title">GOOD — Batch Reads, Then Writes</div>
+      <pre>const widths = items.map(el => el.offsetWidth); // Read ALL
+items.forEach((el, i) => {
+  el.style.width = (widths[i] + 12) + 'px';     // Write ALL
+});</pre>
+    </div>
+  </div>
+
+  <div class="list-wrap" id="list"></div>
+
+  <script>
+    const COUNT = 250;
+    const list = document.getElementById('list');
+    const items = [];
+
+    for (let i = 0; i < COUNT; i++) {
+      const row = document.createElement('div');
+      row.className = 'row';
+      const bar = document.createElement('div');
+      bar.className = 'item';
+      bar.style.width = (80 + (i % 50) * 3) + 'px';
+      row.appendChild(bar);
+      list.appendChild(row);
+      items.push(bar);
+    }
+
+    const lastMs = document.getElementById('lastMs');
+    const modeLabel = document.getElementById('modeLabel');
+    const forcedCount = document.getElementById('forcedCount');
+
+    document.getElementById('btnThrash').onclick = () => {
+      const t0 = performance.now();
+      for (const el of items) {
+        const w = el.offsetWidth;          // Synchronous forced reflow!
+        el.style.width = ((w + 12) % 700 + 60) + 'px';
+      }
+      const dt = performance.now() - t0;
+      lastMs.textContent = dt.toFixed(1) + ' ms';
+      lastMs.className = 'val red';
+      modeLabel.textContent = 'Thrashing';
+      modeLabel.className = 'val red';
+      forcedCount.textContent = `${COUNT}×`;
+      forcedCount.className = 'val red';
+    };
+
+    document.getElementById('btnBatch').onclick = () => {
+      const t0 = performance.now();
+      const widths = items.map(el => el.offsetWidth); // Single read pass
+      items.forEach((el, i) => {
+        el.style.width = ((widths[i] + 12) % 700 + 60) + 'px'; // Single write pass
+      });
+      const dt = performance.now() - t0;
+      lastMs.textContent = dt.toFixed(2) + ' ms';
+      lastMs.className = 'val green';
+      modeLabel.textContent = 'Batched';
+      modeLabel.className = 'val green';
+      forcedCount.textContent = '1×';
+      forcedCount.className = 'val green';
+    };
+
+    document.getElementById('btnReset').onclick = () => {
+      items.forEach((el, i) => {
+        el.style.width = (80 + (i % 50) * 3) + 'px';
+      });
+      lastMs.textContent = '—';
+      lastMs.className = 'val';
+      modeLabel.textContent = 'Ready';
+      modeLabel.className = 'val';
+      forcedCount.textContent = '—';
+      forcedCount.className = 'val';
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{{- $title := .Get "title" | default "Architecture & Shipped Snapshot" -}}
+{{- $subtitle := .Get "subtitle" -}}
+<aside class="arch-callout">
+  <div class="arch-callout-header">
+    <span class="arch-callout-title">{{ $title }}</span>
+    {{ with $subtitle }}<span class="arch-callout-sub">{{ . }}</span>{{ end }}
+  </div>
+  <div class="arch-callout-body">
+    {{ .Inner | markdownify }}
+  </div>
+</aside>

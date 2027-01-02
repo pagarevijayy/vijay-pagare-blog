@@ -13,6 +13,19 @@ I've spent a fair amount of time debugging slow pages, improving Core Web Vitals
 
 This article is a deep dive into that pipeline and the techniques I've found useful while optimising production applications.
 
+<div class="video-embed">
+  <iframe src="https://www.youtube-nocookie.com/embed/uMuJVQjnhf4" title="Critical Rendering Path Explained — Visual Walkthrough" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+<div class="demo-links-box">
+  <p><strong>Companion video &amp; interactive browser demos</strong></p>
+  <ul>
+    <li>Watch on YouTube: <a href="https://youtu.be/uMuJVQjnhf4" target="_blank" rel="noopener noreferrer">Critical Rendering Path — Visual Walkthrough</a></li>
+    <li>Interactive Demo A: <a href="/demos/crp/demo-a-left-vs-transform.html" target="_blank" rel="noopener noreferrer"><code>left/width</code> vs. <code>transform</code> (Layout vs. Composite) ↗</a></li>
+    <li>Interactive Demo B: <a href="/demos/crp/demo-b-layout-thrashing.html" target="_blank" rel="noopener noreferrer">Layout Thrashing vs. Batched Reads/Writes ↗</a></li>
+  </ul>
+</div>
+
 <img src="https://substackcdn.com/image/fetch/$s_!jHL7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4fabfaab-c16f-430f-8dc3-acbdb5a16973_1536x1024.png">
 
 ### What is the Critical Rendering Path?

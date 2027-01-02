@@ -7,7 +7,7 @@ editorial = true
 
 ## Who I Am
 
-I'm Vijay Pagare — a Senior Software Engineer with **{{< years_exp >}} years of experience** building fast, reliable web systems, API integration layers, and AI-native software across **healthcare, analytics, and fintech** products. I hold an **M.Tech in Software Engineering from BITS Pilani (CGPA 8.9)**, and I work at the intersection of product systems, web performance, and applied AI.
+I'm Vijay Pagare — a Senior Fullstack Software Engineer with **{{< years_exp >}} years of experience** building reliable, high-speed software end-to-end: APIs, data boundaries, auth/payment flows, web/mobile clients, and AI-native systems across **healthcare, analytics, and fintech** products. I hold an **M.Tech in Software Engineering from BITS Pilani (CGPA 8.9)**.
 
 ## Selected Impact
 
@@ -67,8 +67,8 @@ I bring that same systems discipline to **AI-native software**: treating LLMs an
 
 ## Technical
 
-- **Web, Mobile & Graphics:** TypeScript, JavaScript (ES6+), React, Next.js, Expo / React Native, SwiftUI (watchOS / HealthKit), Angular, Redux, Zustand, RxJS, Tailwind CSS, Apache ECharts, D3.js, AG Grid, Three.js, React Three Fiber, GSAP, WCAG 2.0 AA Accessibility (a11y), Core Web Vitals (FCP, LCP, TBT, CLS), Critical Rendering Path Optimization
-- **Systems, Security, Backend & Testing:** BFF Architecture, OAuth / `HttpOnly` Session Cookies, CSRF/CORS & AuthZ Boundaries, Python, Flask, Node.js, REST APIs, GraphQL (Strapi), Kong Gateway, Rate Limiting (Token/Leaky Bucket), PostgreSQL (Supabase / RLS), Razorpay UPI, Caching & CDN Strategies, Jest, React Testing Library, Playwright, Puppeteer, Docker, Jenkins, AWS, Vercel, Swift (CoreGraphics), FFmpeg
+- **Systems, Security, Backend & Testing:** BFF Architecture, OAuth / `HttpOnly` Session Cookies, CSRF/CORS & AuthZ Boundaries, Python, Flask, Node.js, REST APIs, GraphQL (Strapi), Kong Gateway, Rate Limiting (Token/Leaky Bucket), PostgreSQL (Supabase / RLS & triggers), StoreKit 2 / Play Billing / Razorpay UPI verification, Caching & CDN Strategies, Jest, React Testing Library, Playwright, Puppeteer, Docker, Jenkins, AWS, Vercel, Swift (CoreGraphics), FFmpeg
+- **Web, Mobile & Graphics:** TypeScript, JavaScript (ES6+), React, Next.js, Module Federation 2.0 (Webpack 5 / Vite), Expo / React Native, SwiftUI (watchOS / HealthKit), Angular, Redux, Zustand, RxJS, Tailwind CSS, Apache ECharts, D3.js, AG Grid, Three.js, React Three Fiber, GSAP, WCAG 2.0 AA Accessibility (a11y), Core Web Vitals (FCP, LCP, TBT, CLS), Critical Rendering Path Optimization
 - **AI & Multimodal Systems:** PyTorch, Hugging Face Transformers, scikit-learn, OpenAI Whisper, Vision-Language Models (SmolVLM, Moondream2, BLIP), LLMs (Ollama / OpenAI), Tesseract OCR, OpenCV, Local-First AI Pipelines & Evaluation Benchmarking
 
 ## Education & Honors
@@ -80,6 +80,6 @@ I bring that same systems discipline to **AI-native software**: treating LLMs an
 
 ## Currently
 
-Building local-first AI workflows, cross-platform product systems (RunWise), and interactive 3D web apps — and open to **Staff / Senior Software Engineer (Frontend, Fullstack, Product Systems)** and **Forward Deployed & Applied AI Engineer** roles as well as select consulting engagements. See [Collaborate](/collaborate/), email [vijay@vijaypagare.in](mailto:vijay@vijaypagare.in), or reach out on [LinkedIn](https://www.linkedin.com/in/pagarevijayy/).
+Building local-first AI workflows, cross-platform fullstack product systems (RunWise), and interactive 3D web apps — and open to **Staff / Senior Fullstack Engineer (Product Systems, Platform)** and **Forward Deployed & Applied AI Engineer** roles as well as select consulting engagements. See [Collaborate](/collaborate/), email [vijay@vijaypagare.in](mailto:vijay@vijaypagare.in), or reach out on [LinkedIn](https://www.linkedin.com/in/pagarevijayy/).
 
 <small class="text-secondary">Positioning & metrics last reviewed: {{< profile_reviewed >}} · Projects and writing auto-sync from repo front matter.</small>

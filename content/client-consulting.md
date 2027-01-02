@@ -1,6 +1,6 @@
 +++
 title = "Work With Me"
-description = "Frontend Performance, Scalable Systems & AI Integrations"
+description = "Fullstack Product Systems, Performance & Applied AI"
 slug = "collaborate"
 editorial = true
 +++
@@ -15,22 +15,21 @@ If your product is slow, hard to scale, or needs AI capabilities — I can help.
 
 ## What I can help with
 
-### ⚡ Frontend Performance Optimization
+### 🏗 Fullstack Architecture, APIs & Integrations
 
-* Reduce load times (FCP, LCP, bundle size)
-* Improve rendering and responsiveness
-* Fix performance bottlenecks in production apps
-
-👉 Examples: Improved production FCP from **4s → <1s** (TBT <50ms), dashboard load **~5s → ~1.5s**, and cut core operating costs by **65%** through re-architecture.
+* End-to-end systems across TypeScript/Node.js, Python, PostgreSQL (RLS), auth/BFF boundaries, and payment/webhook flows
+* API contract reconciliation, caching layers, rate limiting, and thundering-herd prevention
+* Modular web/mobile codebases backed by strong automated testing (`90%+` coverage, E2E)
 
 ---
 
-### 🏗 Scalable Frontend & Integration Architecture
+### ⚡ Performance & Core Systems Optimization
 
-* Modular, maintainable frontend systems and component design systems
-* API contract reconciliation, caching layers, and thundering-herd prevention
-* Refactoring legacy codebases into clean, tested (`90%+` coverage) architecture
-* WCAG 2.0 Level AA accessibility and cross-vendor reliability
+* Reducing bottlenecks across network, API caching, rendering, and runtime (FCP, LCP, TBT, bundle size)
+* Re-architecting expensive third-party or origin dependencies into lean, cache-layered paths
+* Fixing reliability issues in production web and mobile apps
+
+👉 Examples: Improved production FCP from **4s → <1s** (TBT <50ms), dashboard load **~5s → ~1.5s**, and cut core operating costs by **65%** through re-architecture.
 
 ---
 

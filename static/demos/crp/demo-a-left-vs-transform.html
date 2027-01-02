@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo A — left/width vs transform (CRP Hook & Payoff)</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131822;
+      --border: #232b3b;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --red: #ff5f56;
+      --red-dim: rgba(255, 95, 86, 0.14);
+      --green: #2ee56e;
+      --green-dim: rgba(46, 229, 110, 0.14);
+      --amber: #f5b942;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 36px;
+      gap: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    button {
+      background: #1c2433;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+    button:hover { background: #263145; }
+    button.active {
+      background: rgba(245, 185, 66, 0.16);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .label-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .badge.bad { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255, 95, 86, 0.4); }
+    .badge.good { background: var(--green-dim); color: var(--green); border: 1px solid rgba(46, 229, 110, 0.4); }
+
+    .title {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .pipeline {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pipeline.bad { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255, 95, 86, 0.35); }
+    .pipeline.good { background: var(--green-dim); color: var(--green); border: 1px solid rgba(46, 229, 110, 0.35); }
+
+    .stage-hidden .pipeline {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .stage-hidden .code-hint {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .track {
+      position: relative;
+      height: 92px;
+      background: #0d1118;
+      border: 1px solid #1e2533;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .box {
+      position: absolute;
+      top: 16px;
+      left: 0;
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      transform-origin: left center;
+    }
+
+    /* Intentionally triggers Layout -> Paint -> Composite every frame */
+    .box.bad {
+      background: linear-gradient(135deg, #58a6ff, #2f81f7);
+      box-shadow: 0 0 24px rgba(47, 129, 247, 0.35);
+    }
+
+    /* Runs on Compositor (GPU) when promoted */
+    .box.good {
+      background: linear-gradient(135deg, #58a6ff, #2f81f7);
+      box-shadow: 0 0 24px rgba(47, 129, 247, 0.35);
+      will-change: transform;
+    }
+
+    .box.bad.running {
+      animation: moveLeft 2.1s ease-in-out infinite alternate;
+    }
+    .box.good.running {
+      animation: moveTransform 2.1s ease-in-out infinite alternate;
+    }
+
+    @keyframes moveLeft {
+      from { left: 16px; width: 60px; }
+      to   { left: calc(100% - 170px); width: 150px; }
+    }
+
+    @keyframes moveTransform {
+      from { transform: translateX(16px) scaleX(1); }
+      to   { transform: translateX(calc(72vw)) scaleX(2.5); }
+    }
+
+    .code-hint {
+      margin-top: 14px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: var(--muted);
+      transition: opacity 250ms ease;
+    }
+
+    .note {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .kbd {
+      font-family: ui-monospace, monospace;
+      background: #1a2130;
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--text);
+    }
+
+    /* Sibling boxes inside A make Layout recalculation visibly expensive */
+    .ghost-siblings {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      gap: 4px;
+      padding: 6px;
+      opacity: 0.04;
+      pointer-events: none;
+    }
+    .ghost-siblings span {
+      flex: 1;
+      border: 1px solid #fff;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="stage-hidden">
+  <div class="topbar">
+    <h1>Same Animation. Different Browser Cost.</h1>
+    <div class="controls">
+      <button id="toggleReveal">Reveal Answer (<span class="kbd">R</span>)</button>
+      <button id="toggleStress">CPU Load: OFF (<span class="kbd">S</span>)</button>
+      <button id="togglePlay">Pause (<span class="kbd">Space</span>)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="label-group">
+        <div class="badge bad">A</div>
+        <div class="title">Animation A</div>
+      </div>
+      <div class="pipeline bad">Layout → Paint → Composite</div>
+    </div>
+    <div class="track" id="trackA">
+      <div class="ghost-siblings" id="siblings"></div>
+      <div class="box bad running" id="boxA"></div>
+    </div>
+    <div class="code-hint">
+      @keyframes moveLeft { from { <strong>left</strong>: 16px; <strong>width</strong>: 60px; } to { <strong>left</strong>: ...; <strong>width</strong>: 150px; } }
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="label-group">
+        <div class="badge good">B</div>
+        <div class="title">Animation B</div>
+      </div>
+      <div class="pipeline good">Composite only (GPU)</div>
+    </div>
+    <div class="track" id="trackB">
+      <div class="box good running" id="boxB"></div>
+    </div>
+    <div class="code-hint">
+      @keyframes moveTransform { from { <strong>transform</strong>: translateX(16px) scaleX(1); } to { <strong>transform</strong>: translateX(...) scaleX(2.5); } }
+    </div>
+  </div>
+
+  <p class="note">
+    Tip for recording Hook (0:00): leave labels hidden first so viewers see identical blue squares. Toggle <span class="kbd">S</span> (simulates busy main thread) or set DevTools CPU throttling to <strong>4× / 6×</strong> so Animation A visibly stutters while B glides smoothly on the compositor thread. Press <span class="kbd">R</span> in Act 5 to reveal the CSS & pipeline!
+  </p>
+
+  <script>
+    const siblings = document.getElementById('siblings');
+    for (let i = 0; i < 60; i++) siblings.appendChild(document.createElement('span'));
+
+    const body = document.body;
+    const boxA = document.getElementById('boxA');
+    const boxB = document.getElementById('boxB');
+    const toggleReveal = document.getElementById('toggleReveal');
+    const toggleStress = document.getElementById('toggleStress');
+    const togglePlay = document.getElementById('togglePlay');
+
+    // Compute exact translateX distance so A and B travel the same pixel distance
+    function syncDistance() {
+      const w = document.getElementById('trackB').clientWidth;
+      const dist = Math.max(200, w - 186);
+      const sheet = document.getElementById('dyn-kf') || Object.assign(document.createElement('style'), { id: 'dyn-kf' });
+      sheet.textContent = `
+        @keyframes moveLeft {
+          from { left: 16px; width: 60px; }
+          to   { left: ${dist}px; width: 150px; }
+        }
+        @keyframes moveTransform {
+          from { transform: translateX(16px) scaleX(1); }
+          to   { transform: translateX(${dist}px) scaleX(2.5); }
+        }
+      `;
+      document.head.appendChild(sheet);
+    }
+    syncDistance();
+    window.addEventListener('resize', syncDistance);
+
+    let revealed = false;
+    let stress = false;
+    let running = true;
+    let stressTimer = null;
+
+    function setReveal() {
+      revealed = !revealed;
+      body.classList.toggle('stage-hidden', !revealed);
+      toggleReveal.classList.toggle('active', revealed);
+    }
+
+    function busyWork() {
+      if (!stress) return;
+      // Simulates real-world heavy main-thread JS (analytics, hydration, scroll handlers)
+      // Blocks Layout-driven CSS animation A while compositor-thread transform B keeps running smoothly!
+      const end = performance.now() + 90;
+      while (performance.now() < end) { Math.sqrt(Math.random()); }
+      stressTimer = setTimeout(busyWork, 40);
+    }
+
+    function setStress() {
+      stress = !stress;
+      toggleStress.classList.toggle('active', stress);
+      toggleStress.innerHTML = `CPU Load: ${stress ? 'ON' : 'OFF'} (<span class="kbd">S</span>)`;
+      clearTimeout(stressTimer);
+      if (stress) busyWork();
+    }
+
+    function setPlay() {
+      running = !running;
+      boxA.style.animationPlayState = running ? 'running' : 'paused';
+      boxB.style.animationPlayState = running ? 'running' : 'paused';
+      togglePlay.innerHTML = `${running ? 'Pause' : 'Resume'} (<span class="kbd">Space</span>)`;
+    }
+
+    toggleReveal.onclick = setReveal;
+    toggleStress.onclick = setStress;
+    togglePlay.onclick = setPlay;
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'KeyR') setReveal();
+      if (e.code === 'KeyS') setStress();
+      if (e.code === 'Space') { e.preventDefault(); setPlay(); }
+    });
+  </script>
+</body>
+</html>
